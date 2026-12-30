@@ -15,25 +15,25 @@
 
 @CHECK
  if (
-   (N("hi class",1) == N("hi class",5))
-&& ((N("hi conf",1) >= G("threshold"))
-|| (N("hi conf",5) >= G("threshold")))
+   (N1."hi class" == N5."hi class")
+&& ((N1."hi conf" >= G.threshold)
+|| (N5."hi conf" >= G.threshold))
     )
     succeed();
  fail();
 @POST
    # Want a merge variant that keeps everything as is between the
    # two nodes.  Could add a boolean to it.
-   S("hi class") = N("hi class",1);
-   S("hi conf") = N("hi conf",1) %% N("hi conf",5);	# Combine conf!
+   S."hi class" = N1."hi class";
+   S."hi conf" = N1."hi conf" %% N5."hi conf";	# Combine conf!
 
    # Combine the count variables.
-   S("fields") = N("fields",1) + N("fields",5);
+   S.fields = N1.fields + N5.fields;
    # and so on.....need a compose() action to do all this!
-   S("company conf") = N("company conf",1) %% N("company conf",5);
-   S("job conf") = N("job conf",1) %% N("job conf",5);
-   S("field conf") = N("field conf",1) %% N("field conf",5);
-   S("humanname conf") = N("humanname conf",1) %% N("humanname conf",5);
+   S."company conf" = N1."company conf" %% N5."company conf";
+   S."job conf" = N1."job conf" %% N5."job conf";
+   S."field conf" = N1."field conf" %% N5."field conf";
+   S."humanname conf" = N1."humanname conf" %% N5."humanname conf";
    
    merge();
 @RULES
@@ -53,25 +53,25 @@ _Caps [unsealed] <-
 # (A of B) and (C of D)
 @CHECK
  if (
-  N("capofcap",1) || N("capofcap",5)
+  N1.capofcap || N5.capofcap
     )
     succeed();
  fail();
 @POST
 # Let the left side dominate.  Copy everything.
-  S("capandcap") = 1;	# Flag what this is.	# 12/30/99 AM.
+  S.capandcap = 1;	# Flag what this is.	# 12/30/99 AM.
 
   # Should transfer from 1st caps (dominant) to new list.
-  S("hi class") = N("hi class",1);
-  S("hi conf") = N("hi conf",1);
-  S("ambigs")  = N("ambigs");
+  S."hi class" = N1."hi class";
+  S."hi conf" = N1."hi conf";
+  S.ambigs  = N.ambigs;
   # etc.
 
-  S("humanname conf") = N("humanname conf",1);
-  S("company conf") = N("company conf",1);
-  S("field conf") = N("field conf",1);
-  S("job conf") = N("job conf",1);
-  S("school conf") = N("school conf",1);
+  S."humanname conf" = N1."humanname conf";
+  S."company conf" = N1."company conf";
+  S."field conf" = N1."field conf";
+  S."job conf" = N1."job conf";
+  S."school conf" = N1."school conf";
   single();
 @RULES
 
@@ -86,34 +86,34 @@ _Caps [unsealed] <-
 # A and B
 # If B is solid, use it.
 @POST
-  S("capandcap") = 1;	# Flag what this is.	# 12/30/99 AM.
-  if (N("hi conf",1) > N("hi conf",5))
+  S.capandcap = 1;	# Flag what this is.	# 12/30/99 AM.
+  if (N1."hi conf" > N5."hi conf")
 	{
 
   # Should transfer from 1st caps (dominant) to new list.
-  S("hi class") = N("hi class",1);
-  S("hi conf") = N("hi conf",1);
-  S("ambigs")  = N("ambigs");
+  S."hi class" = N1."hi class";
+  S."hi conf" = N1."hi conf";
+  S.ambigs  = N.ambigs;
   # etc.
 
-  S("humanname conf") = N("humanname conf",1);
-  S("company conf") = N("company conf",1);
-  S("field conf") = N("field conf",1);
-  S("job conf") = N("job conf",1);
-  S("school conf") = N("school conf",1);
+  S."humanname conf" = N1."humanname conf";
+  S."company conf" = N1."company conf";
+  S."field conf" = N1."field conf";
+  S."job conf" = N1."job conf";
+  S."school conf" = N1."school conf";
 	}
   else
 	{
-  S("hi class") = N("hi class",5);
-  S("hi conf") = N("hi conf",5);
-  S("ambigs")  = N("ambigs");
+  S."hi class" = N5."hi class";
+  S."hi conf" = N5."hi conf";
+  S.ambigs  = N.ambigs;
   # etc.
 
-  S("humanname conf") = N("humanname conf",5);
-  S("company conf") = N("company conf",5);
-  S("field conf") = N("field conf",5);
-  S("job conf") = N("job conf",5);
-  S("school conf") = N("school conf",5);
+  S."humanname conf" = N5."humanname conf";
+  S."company conf" = N5."company conf";
+  S."field conf" = N5."field conf";
+  S."job conf" = N5."job conf";
+  S."school conf" = N5."school conf";
 	}
   single();
 @RULES

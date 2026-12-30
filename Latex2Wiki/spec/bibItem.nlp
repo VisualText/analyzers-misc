@@ -9,7 +9,7 @@
 @PATH _ROOT _bibItem
 
 @POST
-addBib(X("ref",0)," - ");
+addBib(X0.ref," - ");
 
 @RULES
 _xNIL <-
@@ -17,7 +17,7 @@ _xNIL <-
     @@
 
 @POST
-addBib(X("ref",0)," ''");
+addBib(X0.ref," ''");
 
 @RULES
 _xNIL <-
@@ -25,7 +25,7 @@ _xNIL <-
     @@
 
 @POST
-addBib(X("ref",0)," '''");
+addBib(X0.ref," '''");
 
 @RULES
 _xNIL <-
@@ -33,7 +33,7 @@ _xNIL <-
     @@
 	
 @POST
-addBib(X("ref",0)," '''");
+addBib(X0.ref," '''");
 
 @RULES
 _xNIL <-
@@ -41,7 +41,7 @@ _xNIL <-
     @@
 	
 @POST
-addBib(X("ref",0),N("$text"));
+addBib(X0.ref,N.$text);
 
 @RULES
 _xNIL <-

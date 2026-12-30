@@ -15,8 +15,8 @@
 # grandfather("_contactZone")		# for example
 @POST
 	group(3,3, "_humanNameCandidate");
-	++N("ResumeOf", 3);		# Flag high confidence name region.
-	++X("humanNameCandidate");	# Flag that line has human name!
+	++N3.ResumeOf;		# Flag high confidence name region.
+	++X.humanNameCandidate;	# Flag that line has human name!
 #	excise(1,2)
 	noop();
 @RULES
@@ -40,8 +40,8 @@ _xNIL <- Résumé [s] for [s] _xANY [s plus] @@
 
 @POST
 	group(1,2, "_humanNameCandidate");
-	++X("humanNameCandidate");	# Flag that line has human name!
-	++N("ResumeOf",1);		# Flag high confidence name region.
+	++X.humanNameCandidate;	# Flag that line has human name!
+	++N1.ResumeOf;		# Flag high confidence name region.
 #	excise(3,4)
 	noop();
 @RULES
@@ -54,8 +54,8 @@ _xNIL <- _xANY _xWILD
 
 @POST
 	group(6,6, "_humanNameCandidate");
-	++X("humanNameCandidate");	# Flag that line has human name!
-	++N("ResumeOf",6);		# Flag high confidence name region.
+	++X.humanNameCandidate;	# Flag that line has human name!
+	++N6.ResumeOf;		# Flag high confidence name region.
 #	excise(1,5)
 	noop();
 @RULES
@@ -66,8 +66,8 @@ _xNIL <- C [s] \. [s] V [s] \. [s] for [s] _xANY [s plus] @@
 
 @POST
 	group(4,4, "_humanNameCandidate");
-	++X("humanNameCandidate");	# Flag that line has human name!
-	++N("ResumeOf",4);		# Flag high confidence name region.
+	++X.humanNameCandidate;	# Flag that line has human name!
+	++N4.ResumeOf;		# Flag high confidence name region.
 #	excise(1,3)
 	noop();
 @RULES

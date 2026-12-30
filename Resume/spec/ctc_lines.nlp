@@ -13,8 +13,8 @@
 # @@INI
 
 @POST
-  N("lineno",1) = ++X("nlines");
-  N("format below",1) = "true";
+  N1.lineno = ++X.nlines;
+  N1."format below" = "true";
 @RULES
 _xNIL <-
 	_LINE
@@ -22,7 +22,7 @@ _xNIL <-
 	@@
 
 @POST
-  N("format above",2) = "true";
+  N2."format above" = "true";
 @RULES
 _xNIL <-
 	_xWILD [s one match=(_BLANKLINE _horizRule)]
@@ -31,7 +31,7 @@ _xNIL <-
 
 # No blank or other formatting line above or below.
 @POST
-  N("lineno",1) = ++X("nlines");
+  N1.lineno = ++X.nlines;
 @RULES
 _xNIL <- _LINE @@
 

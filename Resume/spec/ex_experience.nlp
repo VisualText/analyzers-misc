@@ -15,48 +15,48 @@ prlit("output.txt","EXPERIENCE:\n");
 
 @CHECK
 # Require the instance to have a daterange.
-if (!N("date range",1)) fail();
+if (!N1."date range") fail();
 @POST
 
-if(N("date range")){
+if(N."date range"){
 "output.txt"
-	<< LJ("Date:",G("indent"))
-	<< N("date range",1)
+	<< LJ("Date:",G.indent)
+	<< N1."date range"
 	<< "\n";
 }
 
-if(N("company name")){
+if(N."company name"){
 "output.txt"
-	<< LJ("Company:",G("indent"))
-	<< N("company name",1)
+	<< LJ("Company:",G.indent)
+	<< N1."company name"
 	<< "\n";
 }
 
-if(N("job title")){
+if(N."job title"){
 "output.txt"
-	<< LJ("Position:",G("indent"))
-	<< N("job title",1)
+	<< LJ("Position:",G.indent)
+	<< N1."job title"
 	<< "\n";
 }
 
-if (N("city"))
+if (N.city)
    {
-   if (N("state"))
-	N("loc") = N("city") + ", " + N("state");
-   else if (N("country"))
-	N("loc") = N("city") + ", " + N("country");
+   if (N.state)
+	N.loc = N.city + ", " + N.state;
+   else if (N.country)
+	N.loc = N.city + ", " + N.country;
    else
-	N("loc") = N("city");
+	N.loc = N.city;
    }
-else if (N("state"))
-   N("loc") = N("state");
-else if (N("country"))
-   N("loc") = N("country");
+else if (N.state)
+   N.loc = N.state;
+else if (N.country)
+   N.loc = N.country;
 
-if (N("loc")){
+if (N.loc){
 "output.txt"
-	<< LJ("Location:",G("indent"))
-	<< N("loc",1)
+	<< LJ("Location:",G.indent)
+	<< N1.loc
 	<< "\n";
 }
 "output.txt" << "\n";	# 11/22/00 AM.

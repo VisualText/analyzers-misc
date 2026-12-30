@@ -12,36 +12,36 @@
 # it was done at a higher confidence and should not be overwritten.
 
 @CHECK
-  if (X("city",3) || X("state",3))
+  if (X3.city || X3.state)
 	fail();
 @POST
-  X("city",3) = N("city");
-  X("state",3) = N("state");
+  X3.city = N.city;
+  X3.state = N.state;
 @RULES
 _xNIL <- _cityState [s] @@
 
 @CHECK
-  if (X("country",3)) fail();
+  if (X3.country) fail();
 @POST
-  X("country",3) = N("$text");
+  X3.country = N.$text;
 @RULES
 _xNIL <- _country [s] @@
 
 # If something isn't in the instance yet, place it there.
 @POST
-  if (!X("grade",3) && N("grade"))
-	X("grade",3) = N("grade");
-  if (!X("minor",3) && N("minor"))
-	X("minor",3) = N("minor");
-  if (!X("major",3) && N("major"))
-	X("major",3) = N("major");
+  if (!X3.grade && N.grade)
+	X3.grade = N.grade;
+  if (!X3.minor && N.minor)
+	X3.minor = N.minor;
+  if (!X3.major && N.major)
+	X3.major = N.major;
 
-  if (!X("max grade",3) && N("max grade"))
-	X("max grade",3) = N("max grade");
-  if (!X("major grade",3) && N("major grade"))
-	X("major grade",3) = N("major grade");
-  if (!X("minor grade",3) && N("minor grade"))
-	X("minor grade",3) = N("minor grade");
+  if (!X3."max grade" && N."max grade")
+	X3."max grade" = N."max grade";
+  if (!X3."major grade" && N."major grade")
+	X3."major grade" = N."major grade";
+  if (!X3."minor grade" && N."minor grade")
+	X3."minor grade" = N."minor grade";
   # NOTE: fetching school,degree by other means, I think.	
   # noop()
 @RULES
@@ -51,20 +51,20 @@ _xNIL <- _educationPart @@
 # on anchor line, use it.
 @CHECK
   if (
-  !X("city",3) && !X("state",3)
-&&  N("len",1) <= 2
-&& !N("capofcap",1)
-&& !N("capandcap",1)
-&& X("eduparts",4) > 1	# Anchor-like line.
+  !X3.city && !X3.state
+&&  N1.len <= 2
+&& !N1.capofcap
+&& !N1.capandcap
+&& X4.eduparts > 1	# Anchor-like line.
     )
     succeed();
  fail();
 	# "instance" doesn't appear in first line of first subzone...
 @POST
-  S("city") = N("$text",1);
-  S("state") = N("$text",4);
-  X("city",3) = N("$text",1);
-  X("state",3) = N("$text",4);
+  S.city = N1.$text;
+  S.state = N4.$text;
+  X3.city = N1.$text;
+  X3.state = N4.$text;
   single();
 @RULES
 _cityState <-

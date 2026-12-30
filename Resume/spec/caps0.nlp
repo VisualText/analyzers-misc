@@ -11,7 +11,7 @@
 @PATH _ROOT _experienceZone _LINE
 
 @POST
-	S("len") = 1;			# One cap in list.
+	S.len = 1;			# One cap in list.
 	single()
 @RULES
 # With [s], BASE is needed to prevent infinite loop in REC pass!
@@ -21,7 +21,7 @@ _Caps [base unsealed] <- _xCAP [s] @@
 _Caps [base unsealed] <- _educationPart [s] @@	# 12/02/99 AM. Hack.
 
 @POST
-	++N("len",1);	# Increment number of caps.
+	++N1.len;	# Increment number of caps.
 	listadd(1,3)	# Discard the matched whitespace.
 				# Glom last cap into list, without nesting.
 @RULES
@@ -31,7 +31,7 @@ _xNIL <- _Caps _xWHITE [s star]
 
 # Adding a company pattern here.	# 11/29/99 AM.
 @POST
-	++N("len",1);
+	++N1.len;
 	listadd(1,4)
 @RULES
 _xNIL <- _Caps \, [s] _xWHITE [s star] _companyRoot [s] @@

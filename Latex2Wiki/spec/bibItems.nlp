@@ -9,8 +9,8 @@
 @NODES _ROOT
 
 @POST
-S("ref") = N("$text",4);
-"bib.txt" << "Bib ref: " << S("ref") << "\n";
+S.ref = N4.$text;
+"bib.txt" << "Bib ref: " << S.ref << "\n";
 single();
 
 @RULES

@@ -15,14 +15,14 @@
 # contact zone node also, if beneficial.)
 
 # Count the number of ASSIGNED phone numbers found in contact zones.
-G("Assigned Phones") = 0;		# No assigned phones yet.
+G."Assigned Phones" = 0;		# No assigned phones yet.
 
 # Count the TOTAL number of phone numbers found in contact zones.
-G("Total Phones") = 0;
+G."Total Phones" = 0;
 
 # 10/02/99 AM.
 # Count the total number of names found in contact zone.
-G("Total Names") = 0;
+G."Total Names" = 0;
 
 @@CODE
 
@@ -31,7 +31,7 @@ G("Total Names") = 0;
 
 
 @POST
-	++G("Assigned Phones");
+	++G."Assigned Phones";
 
 @RULES
 _xNIL <- _xWILD [one match=(
@@ -44,12 +44,12 @@ _xNIL <- _xWILD [one match=(
 	)] @@
 
 @POST
-	++G("Total Phones");
+	++G."Total Phones";
 @RULES
 _xNIL <- _phoneNumber @@
 
 @POST
-	++G("Total Names");
+	++G."Total Names";
 @RULES
 _xNIL <- _humanName @@
 

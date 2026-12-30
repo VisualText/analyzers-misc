@@ -14,11 +14,11 @@
 # If cap phrase is well formed, could suggest _company here.
 # (May still need to extend, eg, "Ford Motor Co. of America").
 @POST
-	N("glommed companyroot",1) = "true";
-	N("company conf",1) = N("company conf",1) %% 95;
-	++N("companyroots",1);
-	++N("end companyroot",1);
-	++N("len",1);
+	N1."glommed companyroot" = "true";
+	N1."company conf" = N1."company conf" %% 95;
+	++N1.companyroots;
+	++N1."end companyroot";
+	++N1.len;
 	listadd(1,4);
 @RULES
 _xNIL <- _Caps \, [s opt] _xWHITE [s star] _companyRoot [s] @@

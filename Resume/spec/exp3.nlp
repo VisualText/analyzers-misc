@@ -10,9 +10,9 @@
 
 # If date range wasn't picked up, try single date.	# 01/01/00 AM.
 @CHECK
-  if (X("date range",3)) fail();
+  if (X3."date range") fail();
 @POST
-X("date range",3) = N("$text",1);
+X3."date range" = N1.$text;
 @RULES
 _xNIL <- _SingleDate [s] @@
 
@@ -20,17 +20,17 @@ _xNIL <- _SingleDate [s] @@
 # pick it up.
 @CHECK
  if (
-  !X("city",3) && !X("state",3)
-&& !N("capofcap",1) && !N("capandcap",1)
-&& N("len",1) <= 2
+  !X3.city && !X3.state
+&& !N1.capofcap && !N1.capandcap
+&& N1.len <= 2
     )
     succeed();
  fail();
 @POST
-  S("city") = N("$text",1);
-  S("state") = N("$text",4);
-  X("city",3) = N("$text",1);
-  X("state",3) = N("$text",4);
+  S.city = N1.$text;
+  S.state = N4.$text;
+  X3.city = N1.$text;
+  X3.state = N4.$text;
   single();
 @RULES
 _cityState <-
@@ -45,14 +45,14 @@ _cityState <-
 # Pick up unhandled crud on the anchor line!!
 @CHECK
  if (
-   !X("company name",3)
-&& (X("lineno") == X("anchor lineno",3))
-&& (N("company conf") >= 40 ||N("humanname conf") >= 40)
+   !X3."company name"
+&& (X.lineno == X3."anchor lineno")
+&& (N."company conf" >= 40 ||N."humanname conf" >= 40)
     )
     succeed();
  fail();
 @POST
-  X("company name",3) = N("$text",1);
+  X3."company name" = N1.$text;
 @RULES
 _xNIL <- _Caps [rename=(_company)] @@
 
@@ -60,13 +60,13 @@ _xNIL <- _Caps [rename=(_company)] @@
 # zone's anchor line.
 @CHECK
  if (
-   !X("company name",3)
-&& X("lineno") == X("anchor lineno",3)
+   !X3."company name"
+&& X.lineno == X3."anchor lineno"
     )
     succeed();
  fail();
 @POST
-   X("company name",3) = N("$text",1);
+   X3."company name" = N1.$text;
 @RULES
 _xNIL <- _humanName [rename=(_company)] @@
 
@@ -74,15 +74,15 @@ _xNIL <- _humanName [rename=(_company)] @@
 # Check one line away from anchor, as last gasp.
 @CHECK
  if (
-   !X("company name",3)
-&&  (N("tmp") = (X("lineno") - X("anchor lineno",3)))
-&&  (N("tmp") >= -1 && N("tmp") <= 1) # one line away fm anchor.
-&& (N("company conf") >= 40 || N("humanname conf") >= 40)
+   !X3."company name"
+&&  (N.tmp = (X.lineno - X3."anchor lineno"))
+&&  (N.tmp >= -1 && N.tmp <= 1) # one line away fm anchor.
+&& (N."company conf" >= 40 || N."humanname conf" >= 40)
     )
     succeed();
  fail();
 @POST
-  X("company name",3) = N("$text",1);
+  X3."company name" = N1.$text;
 @RULES
 _xNIL <- _Caps [rename=(_company)] @@
 

@@ -11,10 +11,10 @@
 #@PRE
 #<1,1> unknown()
 @CHECK # 09/02/01 AM.
-  if (spellword(N("$text",1)))
+  if (spellword(N1.$text))
      fail();
 @POST
-  ++X("nunknowns");
+  ++X.nunknowns;
 # noop()
 @RULES
 _xNIL <- _xALPHA [s] @@

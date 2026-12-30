@@ -17,7 +17,7 @@ fileout("ctc.txt");
 @PATH _ROOT		# 10/19/99 AM.
 
 @CHECK
-  if (N("addressParts",2) < 2) fail();			# 12/25/99 AM.
+  if (N2.addressParts < 2) fail();			# 12/25/99 AM.
 #	Nge(2, "addressParts", 2)		# 12/25/99 AM.
 @POST
 	noop();

@@ -24,8 +24,8 @@ _spacing <-
     @@
 	
 @POST
-S("title") = N("$text",3);
-G("title") = S("title");
+S.title = N3.$text;
+G.title = S.title;
 single();
 
 @RULES
@@ -37,8 +37,8 @@ _title <-
     @@
 	
 @POST
-S("authors") = N("$text",3);
-G("authors") = S("authors");
+S.authors = N3.$text;
+G.authors = S.authors;
 single();
 
 @RULES
@@ -50,8 +50,8 @@ _authors <-
     @@
 
 @POST
-S("type") = N("$text",4);
-S("title") = N("$text",6);
+S.type = N4.$text;
+S.title = N6.$text;
 single();
 
 @RULES
@@ -111,8 +111,8 @@ _bibliography <-
     @@
 
 @POST
-S("cite") = N("$text",4);
-addCite(N("$text",4));
+S.cite = N4.$text;
+addCite(N4.$text);
 single();
 
 @RULES
@@ -125,11 +125,11 @@ _cite <-
     @@
 
 @POST
-S("ref type") = N("$text",4);
-S("ref") = N("$text",6);
-L("full") = N("$text",4) + ":" + N("$text",6);
-S("full") = L("full");
-addReference(L("full"),S("ref type"),S("ref"));
+S."ref type" = N4.$text;
+S.ref = N6.$text;
+L.full = N4.$text + ":" + N6.$text;
+S.full = L.full;
+addReference(L.full,S."ref type",S.ref);
 single();
 
 @RULES
@@ -183,9 +183,9 @@ _endEq <-
     @@
 
 @POST
-S("label type") = N("$text",4);
-S("label name") = N("$text",6);
-S("label full") = N("$text",4) + ":" + N("$text",6);
+S."label type" = N4.$text;
+S."label name" = N6.$text;
+S."label full" = N4.$text + ":" + N6.$text;
 single();
 
 @RULES

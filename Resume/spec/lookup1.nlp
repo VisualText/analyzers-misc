@@ -8,7 +8,7 @@
 
 @CODE
 # Collect all alphabetics into variable!
-G("Words") = "a";	# Dummy	# 11/22/00 AM.
+G.Words = "a";	# Dummy	# 11/22/00 AM.
 #varstrs("Words")
 @@CODE
 

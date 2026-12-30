@@ -39,9 +39,9 @@ _GPA <-
 
 # Changing this to exploit NLP++.	# 12/20/99 AM.
 @POST
-  if ((num(N("integer")) >= 2 || num(N("integer")) <= 6)
-	&& (num(N("decimal")) >= 0 && num(N("decimal")) <= 99))
-    N("GPAValue") = "true";	# Good candidate for GPA.
+  if ((num(N.integer) >= 2 || num(N.integer) <= 6)
+	&& (num(N.decimal) >= 0 && num(N.decimal) <= 99))
+    N.GPAValue = "true";	# Good candidate for GPA.
   # noop()
 @RULES
 _xNIL <- _numDecimal @@

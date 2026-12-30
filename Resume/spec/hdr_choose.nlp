@@ -18,21 +18,21 @@ _xNIL <- _xWILD [s one match=(
 	@@
 
 @CHECK
-  if (N("hi hdr class") != "exp") fail();
+  if (N."hi hdr class" != "exp") fail();
 @POST
   noop();
 @RULES
 _xNIL <- _header [s rename=_ExperienceHeaderPhrase] @@
 
 @CHECK
-  if (N("hi hdr class") != "edu") fail();
+  if (N."hi hdr class" != "edu") fail();
 @POST
   noop();
 @RULES
 _xNIL <- _header [s rename=_EducationHeaderPhrase] @@
 
 @CHECK
-  if (N("hi hdr class") != "skills") fail();
+  if (N."hi hdr class" != "skills") fail();
 @POST
   noop();
 @RULES

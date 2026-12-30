@@ -9,9 +9,9 @@
 @NODES _figure
 
 @POST
-S("image") = N("$text",7);
-X("image") = N("$text",7);
-"images.txt" << S("image") << "\n";
+S.image = N7.$text;
+X.image = N7.$text;
+"images.txt" << S.image << "\n";
 single();
 
 @RULES
@@ -27,9 +27,9 @@ _image <-
     @@
 
 @POST
-S("image") = N("$text",4);
-X("image") = N("$text",4);
-"images.txt" << S("image") << "\n";
+S.image = N4.$text;
+X.image = N4.$text;
+"images.txt" << S.image << "\n";
 single();
 
 @RULES
@@ -42,16 +42,16 @@ _image <-
     @@
 	
 @POST
-X("label") = N("label full");
-addFigure(N("label name"));
+X.label = N."label full";
+addFigure(N."label name");
 @RULES
 _xNIL <-
     _label	### (2)
     @@
 
 @POST
-S("caption") = N("$text",4);
-X("caption") = N("$text",4);
+S.caption = N4.$text;
+X.caption = N4.$text;
 single();
 
 @RULES

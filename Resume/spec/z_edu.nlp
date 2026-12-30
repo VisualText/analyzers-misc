@@ -9,17 +9,17 @@
 @PATH _ROOT _LINE _Caps
 
 @POST
-  ++X("schoolroots");
-  if (N("$end"))
-    ++X("end schoolroot");
+  ++X.schoolroots;
+  if (N.$end)
+    ++X."end schoolroot";
 @RULES
 _xNIL <- _SchoolRoot [s] @@
 _xNIL <- _SchoolType [s] @@	# 12/15/99 AM.
 
 @POST
-  ++X("schoolnames");
-  if (N("$end"))
-    ++X("end schoolname");
+  ++X.schoolnames;
+  if (N.$end)
+    ++X."end schoolname";
 @RULES
 _xNIL <- _SchoolName [s] @@
 _xNIL <- _CompleteSchoolName [s] @@

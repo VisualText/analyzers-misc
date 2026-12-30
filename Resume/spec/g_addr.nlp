@@ -32,8 +32,8 @@ _cityStateZip <-
 	@@
 
 @POST
-  S("city") = N("$text",1);
-  S("state") = N("$text",4);
+  S.city = N1.$text;
+  S.state = N4.$text;
   single();
 @RULES
 # Ex:	Newt\_York,\_NY,\_23456-7890,\_USA

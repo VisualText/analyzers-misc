@@ -9,25 +9,25 @@
 @PATH _ROOT _experienceZone _experienceInstance _LINE
 @CHECK
  if (
-   !X("company name",3)
-&& X("lineno") == X("anchor lineno",3)
+   !X3."company name"
+&& X.lineno == X3."anchor lineno"
     )
     succeed();
  fail();
 @POST
-   X("company name",3) = N("$text");
+   X3."company name" = N.$text;
 @RULES
 _xNIL <- _company [s] @@
 
 @CHECK
  if (
-   !X("job title",3)
-&& X("lineno") == X("anchor lineno",3)
+   !X3."job title"
+&& X.lineno == X3."anchor lineno"
     )
     succeed();
  fail();
 @POST
-   X("job title",3) = N("$text");
+   X3."job title" = N.$text;
 @RULES
 _xNIL <- _jobTitle [s] @@
 _xNIL <- _jobPhrase [s] @@
@@ -35,13 +35,13 @@ _xNIL <- _jobPhrase [s] @@
 
 @CHECK
  if (
-   !X("country",3)
-&& X("lineno") == X("anchor lineno",3)
+   !X3.country
+&& X.lineno == X3."anchor lineno"
     )
     succeed();
  fail();
 @POST
-  X("country",3) = N("$text");
+  X3.country = N.$text;
 @RULES
 _xNIL <- _country [s] @@
 

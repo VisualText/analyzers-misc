@@ -17,8 +17,8 @@
 #_xNIL <- _degree [s] @@ 
 
 @CHECK
-  if (X("major",3)) fail();		# No major yet.
+  if (X3.major) fail();		# No major yet.
 @POST
-  X("major",3) = N("$text");
+  X3.major = N.$text;
 @RULES
 _xNIL <- _field [s] @@

@@ -19,10 +19,10 @@ prlit("exp.txt", " ------------------------------------------------------\n");
 
 @POST
 # For fun, fetch text into a variable.
-N("text",1) = N("$text",1);		# Special $var fetches node text.
-"exp.txt" << "  " << rightjustifynum(N("lineno",1),3) << "  ";
-"exp.txt" << rightjustifynum(N("next anchor",1),3) << "  ";
-"exp.txt" << N("text",1) << "\n";
+N1.text = N1.$text;		# Special $var fetches node text.
+"exp.txt" << "  " << rightjustifynum(N1.lineno,3) << "  ";
+"exp.txt" << rightjustifynum(N1."next anchor",3) << "  ";
+"exp.txt" << N1.text << "\n";
 # The line text already includes a newline.
 #prlit("exp.txt", "\n")
 #noop()

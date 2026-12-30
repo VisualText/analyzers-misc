@@ -9,9 +9,9 @@
 @PATH _ROOT _equation
 
 @POST
-X("type",2) = N("label type");
-X("name",2) = N("label name");
-addEquationName(N("label name"));
+X2.type = N."label type";
+X2.name = N."label name";
+addEquationName(N."label name");
 
 @RULES
 _xNIL <-

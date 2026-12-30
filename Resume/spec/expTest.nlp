@@ -9,7 +9,7 @@
 ###############################################
 @PATH _ROOT _experienceZone _experienceInstance _LINE _experiencePart _Caps
 @POST
-   X("job title",3) = N("$text");
+   X3."job title" = N.$text;
 @RULES
 _xNIL <- _jobTitle [s] @@
 _xNIL <- _jobPhrase [s] @@

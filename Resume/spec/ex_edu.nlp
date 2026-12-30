@@ -21,83 +21,83 @@ prlit("output.txt","EDUCATION:\n\n");
 # N("date range",1);
 @POST
 
-if (N("date")) 
+if (N.date) 
 {
 "output.txt"
-	<< LJ("Date:",G("indent"))
-	<< N("date",1)
+	<< LJ("Date:",G.indent)
+	<< N1.date
 	<< "\n";
 }
 
-if (N("school")) 
+if (N.school) 
 {
 "output.txt"
-	<< LJ("School Name:",G("indent"))
-	<< N("school",1)
+	<< LJ("School Name:",G.indent)
+	<< N1.school
 	<< "\n";
 }
 
 # DOING STRING CATENATION!!
-if (!N("school location"))
+if (!N."school location")
   {
-  if (N("city") && N("state"))
-    N("school location") = N("city") + ", " + N("state");
-  else if (N("city") && N("country"))
-    N("school location") = N("city") + ", " + N("country");
-  else if (N("city"))
-    N("school location") = N("city");
-  else if (N("state"))
-    N("school location") = N("state");
-  else if (N("country"))
-    N("school location") = N("country");
+  if (N.city && N.state)
+    N."school location" = N.city + ", " + N.state;
+  else if (N.city && N.country)
+    N."school location" = N.city + ", " + N.country;
+  else if (N.city)
+    N."school location" = N.city;
+  else if (N.state)
+    N."school location" = N.state;
+  else if (N.country)
+    N."school location" = N.country;
   }
 
-if (N("school location")) 
+if (N."school location") 
 {
 "output.txt"
-	<< LJ("School Location:",G("indent"))
-	<< N("school location",1)
+	<< LJ("School Location:",G.indent)
+	<< N1."school location"
 	<< "\n";
 }
 
-if (N("degree")) 
+if (N.degree) 
 {
 "output.txt"
-	<< LJ("Degree:",G("indent"))
-	<< N("degree",1)
+	<< LJ("Degree:",G.indent)
+	<< N1.degree
 	<< "\n";
 }
 
-if (N("major")) 
+if (N.major) 
 {
 "output.txt"
-	<< LJ("Major:",G("indent"))
-	<< N("major",1)
+	<< LJ("Major:",G.indent)
+	<< N1.major
 	<< "\n";
 }
 
-if (N("minor")) 
+if (N.minor) 
 {
 "output.txt"
-	<< LJ("Minor:",G("indent"))
-	<< N("minor",1)
+	<< LJ("Minor:",G.indent)
+	<< N1.minor
 	<< "\n";
 }
 
-if (N("grade")) 
+if (N.grade) 
 {
 "output.txt"
-	<< LJ("GPA:",G("indent"))
-	<< N("grade",1)
+	<< LJ("GPA:",G.indent)
+	<< N1.grade
 	<< "\n";
 }
 
-if (N("major grade"))
-   "output.txt" << "Major GPA: " << N("major grade") << "\n";
-if (N("minor grade"))
-   "output.txt" << "Minor GPA: " << N("minor grade") << "\n";
-if (N("max grade"))
-   "output.txt" << "Max GPA: " << N("max grade") << "\n";
+if (N."major grade")
+   "output.txt" << "Major GPA: " << N."major grade" << "\n";
+if (N."minor grade")
+   "output.txt" << "Minor GPA: " << N."minor grade" << "\n";
+if (N."max grade")
+   "output.txt" << "Max GPA: " << N."max grade" << "\n";
 
 prlit("output.txt","\n");
 

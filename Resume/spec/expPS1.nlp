@@ -8,8 +8,8 @@
 @PATH _ROOT _experienceZone _experienceInstance _LINE _Caps
 
 @POST 
-  X("job title",3) = N("$text",1);
-  X("company name",3) = N("$text",5);
+  X3."job title" = N1.$text;
+  X3."company name" = N5.$text;
   single();
 @RULES
 _xNIL <-  _jobTitle [s] 

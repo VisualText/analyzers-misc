@@ -16,23 +16,23 @@
 # @PRE
 # <1,1> unknown()
 @CHECK   # 09/02/01 AM.
-  if (spellword(N("$text")))
+  if (spellword(N.$text))
   	 fail();
 @POST
-  ++X("caplen");
-  ++X("unknowns")
+  ++X.caplen;
+  ++X.unknowns
 @RULES
 _xNIL <- _xCAP @@
 
 # UNREDUCED KNOWN WORDS.	# 12/15/99 AM.
 @POST
-  ++X("caplen");
-  ++X("unreduced");
+  ++X.caplen;
+  ++X.unreduced;
 @RULES
 _xNIL <- _xCAP @@
 
 @POST
-  ++X("caplen");
+  ++X.caplen;
   # noop()	# Implicit.
 @RULES
 _xNIL <- _xCAP [s] @@

@@ -18,7 +18,7 @@ prlit("caps.txt", " ------------------------------------------------------\n");
 # Count caps printed out.
 # But need conditional printout to do this.
 #var("prcount",0)
-G("prcount") = 0;
+G.prcount = 0;
 
 @@CODE
 
@@ -26,15 +26,15 @@ G("prcount") = 0;
 
 @POST
 # For fun, fetch text into a variable.
-N("text",1) = N("$text",1);		# Special $var fetches node text.
+N1.text = N1.$text;		# Special $var fetches node text.
 "caps.txt" << " ";
-"caps.txt" << rightjustifynum(N("humanname conf",1),3) << " ";
-"caps.txt" << rightjustifynum(N("city conf",1),3) << "  ";
-"caps.txt" << rightjustifynum(N("field conf",1),3) << " ";
-"caps.txt" << rightjustifynum(N("school conf",1),3) << " ";
-"caps.txt" << rightjustifynum(N("job conf",1),3) << " ";
-"caps.txt" << rightjustifynum(N("company conf",1),3) << "  ";
-"caps.txt" << N("text",1);
+"caps.txt" << rightjustifynum(N1."humanname conf",3) << " ";
+"caps.txt" << rightjustifynum(N1."city conf",3) << "  ";
+"caps.txt" << rightjustifynum(N1."field conf",3) << " ";
+"caps.txt" << rightjustifynum(N1."school conf",3) << " ";
+"caps.txt" << rightjustifynum(N1."job conf",3) << " ";
+"caps.txt" << rightjustifynum(N1."company conf",3) << "  ";
+"caps.txt" << N1.text;
 prlit("caps.txt", "\n");
 #noop()
 

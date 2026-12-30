@@ -33,9 +33,9 @@
 @PRE
 <1,1> length(1)
 @POST
-  ++X("caplen");
-  ++X("letters");
-  ++X("unreduced");  # Not really, but keeps subsequent accounting ok.
+  ++X.caplen;
+  ++X.letters;
+  ++X.unreduced;  # Not really, but keeps subsequent accounting ok.
 @RULES
 _xNIL <- _xCAP @@
 
@@ -43,35 +43,35 @@ _xNIL <- _xCAP @@
 #@PRE
 #<1,1> unknown()
 @CHECK  # 09/02/01 AM.
-   if (spellword(N("$text",1)))
+   if (spellword(N1.$text))
       fail();
 @POST
-  ++X("caplen");
-  ++X("unknowns");
-  if (N("$allcaps"))
-	++X("allcaps");		# 01/10/00 AM.
-  N("txt",1) = N("$text", 1);   # Workaround to print text!
+  ++X.caplen;
+  ++X.unknowns;
+  if (N.$allcaps)
+	++X.allcaps;		# 01/10/00 AM.
+  N1.txt = N1.$text;   # Workaround to print text!
   #fprintnvar("zdump.txt", "txt", 1)
-  "zdump.txt" << N("txt",1);
+  "zdump.txt" << N1.txt;
   prlit("zdump.txt", "\n");
 @RULES
 _xNIL <- _xCAP @@
 
 # UNREDUCED KNOWN WORDS.	# 12/15/99 AM.
 @POST
-  ++X("caplen");
-  ++X("unreduced");
-  if (N("$allcaps"))
-	++X("allcaps");		# 01/10/00 AM.
+  ++X.caplen;
+  ++X.unreduced;
+  if (N.$allcaps)
+	++X.allcaps;		# 01/10/00 AM.
 @RULES
 _xNIL <- _xCAP @@
 
 # REDUCED WORDS. ("Known" either from dict lookup or from
 # being reduced in the resume analyzer grammar.)
 @POST
-  ++X("caplen");
-  if (N("$allcaps"))
-	++X("allcaps");		# 01/10/00 AM.
+  ++X.caplen;
+  if (N.$allcaps)
+	++X.allcaps;		# 01/10/00 AM.
   # noop()	# Implicit.
 @RULES
 _xNIL <- _xCAP [s] @@

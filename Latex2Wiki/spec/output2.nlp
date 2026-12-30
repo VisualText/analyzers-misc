@@ -9,11 +9,11 @@
 @NODES _abstract
 	
 @POST
-if (N("ref type") == "eq") {
-    L("number") = getEquationNumber(N("ref"));
-    "output.txt" << L("number");
+if (N."ref type" == "eq") {
+    L.number = getEquationNumber(N.ref);
+    "output.txt" << L.number;
 } else {
-    "output.txt" << " <xr id=\"" << N("full") << "\"/> ";
+    "output.txt" << " <xr id=\"" << N.full << "\"/> ";
 }
 @RULES
 _xNIL <-
@@ -21,8 +21,8 @@ _xNIL <-
     @@
 
 @POST
-L("body") = getRefereceBody(N("cite"));
-"output.txt" << " <ref>" << L("body") << "</ref> ";
+L.body = getRefereceBody(N.cite);
+"output.txt" << " <ref>" << L.body << "</ref> ";
 @RULES
 _xNIL <-
     _cite	### (1)

@@ -17,7 +17,7 @@ prlit("xml.txt", "   <ResumeProlog>\n")
 prlit("xml.txt", "   </ResumeProlog>\n")
 prlit("xml.txt", "  <ResumeBody>\n")
 #var("xml indent",2)  # How much indentation for xml lines.
-G("xml indent") = 2;
+G."xml indent" = 2;
 
 @@CODE
 

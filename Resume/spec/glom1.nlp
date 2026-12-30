@@ -12,15 +12,15 @@
 # Glomming good school stuff.
 @CHECK
  if (
-   (N("hi class", 1) == "school")	# Highest class is a school
-&& (N("hi conf", 1) >= 80)		# with >= 80% confidence.
+   (N1."hi class" == "school")	# Highest class is a school
+&& (N1."hi conf" >= 80)		# with >= 80% confidence.
     )
     succeed();
  fail();
 @POST
-   S("hi class") = "school";
-   S("hi conf") = N("hi conf",1);
-   S("school conf") = N("school conf",1);
+   S."hi class" = "school";
+   S."hi conf" = N1."hi conf";
+   S."school conf" = N1."school conf";
    single();
 @RULES
 _Caps [unsealed] <-
@@ -33,15 +33,15 @@ _Caps [unsealed] <-
 
 @CHECK
  if (
-   (N("hi class", 3) == "school")	# Highest class is a school
-&& (N("hi conf", 3) >= 80)		# with >= 80% confidence.
+   (N3."hi class" == "school")	# Highest class is a school
+&& (N3."hi conf" >= 80)		# with >= 80% confidence.
     )
     succeed();
  fail();
 @POST
-   S("hi class") = "school";
-   S("hi conf") = N("hi conf",1);
-   S("school conf") = N("school conf",1);
+   S."hi class" = "school";
+   S."hi conf" = N1."hi conf";
+   S."school conf" = N1."school conf";
    single();
 @RULES
 _Caps <-
@@ -52,9 +52,9 @@ _Caps <-
 
 # A "normal" rule.
 @POST
-   S("hi class") = "school";
-   S("hi conf") = 95;
-   S("school conf") = 95;
+   S."hi class" = "school";
+   S."hi conf" = 95;
+   S."school conf" = 95;
    single();
 @RULES
 _Caps <-
@@ -67,8 +67,8 @@ _Caps <-
  
 # 02/08/00 AM. Moved from glom2 to here.
 @POST
-	S("degree") = "MD";
-	S("major")  = N("$text",5);
+	S.degree = "MD";
+	S.major  = N5.$text;
 	single();	# Default reduction.
 @RULES
 _degreeInMajor <-
@@ -81,8 +81,8 @@ _degreeInMajor <-
 
 # 02/08/00 AM. Moved from glom2 to here.
 @POST
-	S("degree") = N("$text",1);
-	S("major")  = N("$text",5);
+	S.degree = N1.$text;
+	S.major  = N5.$text;
 	single();	# Default reduction.
 @RULES
 

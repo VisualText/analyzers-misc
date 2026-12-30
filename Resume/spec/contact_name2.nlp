@@ -12,18 +12,18 @@
 
 # 09/26/99 AM. Pattern for start line of resume.
 @CHECK
- if (N("wcap",3) < 2) fail();
- if (N("wcap",3) > 4) fail();
- if (N("nblobs",3) > 4) fail();
- if (N("humanNameCandidate",3)) fail();
- if (N("addressParts",3)) fail();
+ if (N3.wcap < 2) fail();
+ if (N3.wcap > 4) fail();
+ if (N3.nblobs > 4) fail();
+ if (N3.humanNameCandidate) fail();
+ if (N3.addressParts) fail();
 	#Nge(3, "wcap", 2)	# >= 2 cap words on line
 	#Nle(3, "wcap", 4) # <= 4 cap words on line
 	#Nle(3, "nblobs", 4) # <= 4 blobs on line
 	#Neq(3, "humanNameCandidate", 0)
 	#Neq(3, "addressParts", 0)
 @POST
-	++N("humanNameCandidate",3);
+	++N3.humanNameCandidate;
 	noop();
 @RULES
 _xNIL <- _xSTART
@@ -39,12 +39,12 @@ _xNIL <- _xSTART
 # 09/14/99 AM. Want to place lots of restrictions on such a line.
 # Should consist of alphabetics primarily.
 @CHECK
-   if (N("nblobs",1) < 2) fail();
-   if (N("nblobs",1) > 5) fail();
-   if (N("wcap",1) < 2) fail();
-   if (N("humanNameCandidate",1)) fail();
-   if (N("addressParts",1)) fail();
-   if (N("walpha",3) > 7) fail();
+   if (N1.nblobs < 2) fail();
+   if (N1.nblobs > 5) fail();
+   if (N1.wcap < 2) fail();
+   if (N1.humanNameCandidate) fail();
+   if (N1.addressParts) fail();
+   if (N3.walpha > 7) fail();
    #Nge(1, "nblobs", 2)		# >=2 "blobs" (ie nonwhite sequences).
    #Nle(1, "nblobs", 5)		# <=5 "blobs"
    #Nge(1, "wcap", 2)		# >=2 cap words on line.
@@ -55,7 +55,7 @@ _xNIL <- _xSTART
 
 @POST
 
-   ++N("humanNameCandidate",1);
+   ++N1.humanNameCandidate;
    noop(0);        # Don't reduce the phrase.
 
 @RULES
@@ -71,18 +71,18 @@ _xNIL <-
 
 # 09/26/99 AM.  This one requires TWO OR MORE address parts.
 @CHECK
-   if (N("nblobs",1) < 2) fail();
-   if (N("nblobs",1) > 5) fail();
-   if (N("wcap",1) < 2) fail();
-   if (N("humanNameCandidate",1)) fail();
-   if (N("addressParts",1)) fail();
+   if (N1.nblobs < 2) fail();
+   if (N1.nblobs > 5) fail();
+   if (N1.wcap < 2) fail();
+   if (N1.humanNameCandidate) fail();
+   if (N1.addressParts) fail();
    #Nge(1, "nblobs", 2)		# >=2 "blobs" (ie nonwhite sequences).
    #Nle(1, "nblobs", 5)		# <=5 "blobs"
    #Nge(1, "wcap", 2)		# >=2 cap words on line.
    #Neq(1, "humanNameCandidate", 0)
    #Neq(1, "addressParts", 0)
 @POST
-   ++N("humanNameCandidate",1);
+   ++N1.humanNameCandidate;
    noop(0);        # Don't reduce the phrase.
 @RULES
 # Want NO-CONTAIN(_addressPart) in the _LINE.  # 08/03/99 AM.

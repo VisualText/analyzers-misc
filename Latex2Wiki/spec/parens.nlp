@@ -10,8 +10,8 @@
 @NODES _ROOT
 
 @POST
-G("curly") = G("curly") + 1;
-N("curly level") = G("curly");
+G.curly = G.curly + 1;
+N."curly level" = G.curly;
 
 @RULES
 _xNIL <-
@@ -19,8 +19,8 @@ _xNIL <-
 	@@
 
 @POST
-N("curly level") = G("curly");
-G("curly") = G("curly") - 1;
+N."curly level" = G.curly;
+G.curly = G.curly - 1;
 
 @RULES
 _xNIL <-

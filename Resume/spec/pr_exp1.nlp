@@ -20,17 +20,17 @@ prlit("exp.txt", " ------------------------------------------------------\n");
 
 @POST
 # For fun, fetch text into a variable.
-N("text",1) = N("$text",1);		# Special $var fetches node text.
-"exp.txt" << " " << rightjustifynum(X("anchor lineno",3),4) << " ";
-"exp.txt" << rightjustifynum(X("lineno",0),4) << " ";
-"exp.txt" << rightjustifynum(N("prox conf",1),4) << " ";
-"exp.txt" << rightjustifynum(N("job conf",1),4) << " ";
-"exp.txt" << rightjustifynum(N("job conf tot",1),4) << " ";
-"exp.txt" << rightjustifynum(N("company conf",1),4) << " ";
-"exp.txt" << rightjustifynum(N("company conf tot",1),4) << " ";
-"exp.txt" << rightjustifynum(X("job conf hi",3),3) << " ";
-"exp.txt" << rightjustifynum(X("company conf hi",3),3) << " ";
-"exp.txt" << N("text",1);
+N1.text = N1.$text;		# Special $var fetches node text.
+"exp.txt" << " " << rightjustifynum(X3."anchor lineno",4) << " ";
+"exp.txt" << rightjustifynum(X0.lineno,4) << " ";
+"exp.txt" << rightjustifynum(N1."prox conf",4) << " ";
+"exp.txt" << rightjustifynum(N1."job conf",4) << " ";
+"exp.txt" << rightjustifynum(N1."job conf tot",4) << " ";
+"exp.txt" << rightjustifynum(N1."company conf",4) << " ";
+"exp.txt" << rightjustifynum(N1."company conf tot",4) << " ";
+"exp.txt" << rightjustifynum(X3."job conf hi",3) << " ";
+"exp.txt" << rightjustifynum(X3."company conf hi",3) << " ";
+"exp.txt" << N1.text;
 prlit("exp.txt", "\n");
 #noop()
 

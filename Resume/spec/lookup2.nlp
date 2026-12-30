@@ -11,23 +11,23 @@
 exitpass();	# IGNORE THIS PASS!  # 09/02/01 AM.
 
 prlit("dump.txt", "Before sort\n");
-"dump.txt" << G("Words");
+"dump.txt" << G.Words;
 # fprintvar("dump.txt", "Words", " ");
 prlit("dump.txt", "\n\n");
 
 sortvals("Words");		# Sort alphabetically.
 prlit("dump.txt", "After sort\n");
-"dump.txt" << G("Words");
+"dump.txt" << G.Words;
 prlit("dump.txt", "\n\n");
 
 gtolower("Words");
 prlit("dump.txt", "Lowercased\n");
-"dump.txt" << G("Words");
+"dump.txt" << G.Words;
 prlit("dump.txt", "\n\n");
 
 guniq("Words");
 prlit("dump.txt", "Uniqued\n");
-"dump.txt" << G("Words");
+"dump.txt" << G.Words;
 prlit("dump.txt", "\n\n");
 
 # Lookup words in dict file.

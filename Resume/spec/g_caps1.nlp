@@ -12,19 +12,19 @@
 # Merge caps.
 @POST
   # Not a "glommed" caps, since first is dominant.
-  S("capofcap") = 1;	# Flag what this is.	# 12/30/99 AM.
+  S.capofcap = 1;	# Flag what this is.	# 12/30/99 AM.
 
   # Should transfer from 1st caps (dominant) to new list.
-  S("hi class") = N("hi class",1);
-  S("hi conf") = N("hi conf",1);
-  S("ambigs")  = N("ambigs");
+  S."hi class" = N1."hi class";
+  S."hi conf" = N1."hi conf";
+  S.ambigs  = N.ambigs;
   # etc.
 
-  S("humanname conf") = N("humanname conf",1);
-  S("company conf") = N("company conf",1);
-  S("field conf") = N("field conf",1);
-  S("job conf") = N("job conf",1);
-  S("school conf") = N("school conf",1);
+  S."humanname conf" = N1."humanname conf";
+  S."company conf" = N1."company conf";
+  S."field conf" = N1."field conf";
+  S."job conf" = N1."job conf";
+  S."school conf" = N1."school conf";
 
 # 12/30/99 AM. RETAINING THE INDIVIDUAL SUB-CAPS.
 # This will enable reasoning about how to glom lists.
@@ -42,17 +42,17 @@ _Caps [unsealed] <-
 	@@
 
 @POST
-  S("capofcap") = 1;	# Flag what this is.	# 12/30/99 AM.
+  S.capofcap = 1;	# Flag what this is.	# 12/30/99 AM.
 
   # Should transfer from 1st caps (dominant) to new list.
-  S("hi class") = N("hi class",1);
-  S("hi conf") = N("hi conf",1);
+  S."hi class" = N1."hi class";
+  S."hi conf" = N1."hi conf";
 
-  S("humanname conf") = N("humanname conf",1);
-  S("company conf") = N("company conf",1);
-  S("field conf") = N("field conf",1);
-  S("job conf") = N("job conf",1);
-  S("school conf") = N("school conf",1);
+  S."humanname conf" = N1."humanname conf";
+  S."company conf" = N1."company conf";
+  S."field conf" = N1."field conf";
+  S."job conf" = N1."job conf";
+  S."school conf" = N1."school conf";
 
 # 12/30/99 AM. RETAINING THE INDIVIDUAL SUB-CAPS.
 # This will enable reasoning about how to glom lists.

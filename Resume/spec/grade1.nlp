@@ -15,15 +15,15 @@
 # Cumulative GPA 4.7 on a weighted 4.0 scale.
 # Cumulative GPA 4.01 on 4.0 scale.
 @POST
-  if (N("major gpa",1))
-	S("major grade") = N("$text",6);
-  else if (N("minor gpa",1))
-	S("minor grade") = N("$text",6);
+  if (N1."major gpa")
+	S."major grade" = N6.$text;
+  else if (N1."minor gpa")
+	S."minor grade" = N6.$text;
   else
-	S("grade") = N("$text",6);
-  S("max grade") = N("$text",14);
-  S("school type") = N("school type",1);
-  ++X("gpa");			# Flag that line has GPA.
+	S.grade = N6.$text;
+  S."max grade" = N14.$text;
+  S."school type" = N1."school type";
+  ++X.gpa;			# Flag that line has GPA.
   single();
 @RULES
 _Grade [base] <- 
@@ -48,15 +48,15 @@ _Grade [base] <-
 # 3.8 (4.0) Major GPA
 # 3.8 (4.0) overall GPA
 @POST
-  if (N("major gpa",7))
-	S("major grade") = N("$text",1);
-  else if (N("minor gpa",7))
-	S("minor grade") = N("$text",1);
+  if (N7."major gpa")
+	S."major grade" = N1.$text;
+  else if (N7."minor gpa")
+	S."minor grade" = N1.$text;
   else
-	S("grade") = N("$text",1);
-  S("max grade") = N("$text",4);
-  S("school type") = N("school type",7);
-  ++X("gpa");			# Flag that line has GPA.
+	S.grade = N1.$text;
+  S."max grade" = N4.$text;
+  S."school type" = N7."school type";
+  ++X.gpa;			# Flag that line has GPA.
   single();
 @RULES
 _Grade [] <-
@@ -86,15 +86,15 @@ _Grade [] <-
 
 # 3.85 GPA (of 4.0)
 @POST
-  if (N("major gpa",3))
-	S("major grade") = N("$text",1);
-  else if (N("minor gpa",3))
-	S("minor grade") = N("$text",1);
+  if (N3."major gpa")
+	S."major grade" = N1.$text;
+  else if (N3."minor gpa")
+	S."minor grade" = N1.$text;
   else
-	S("grade") = N("$text",1);
-  S("max grade") = N("$text",9);
-  S("school type") = N("school type",3);
-  ++X("gpa");			# Flag that line has GPA.
+	S.grade = N1.$text;
+  S."max grade" = N9.$text;
+  S."school type" = N3."school type";
+  ++X.gpa;			# Flag that line has GPA.
   single();
 @RULES
 _Grade <-
@@ -111,14 +111,14 @@ _Grade <-
 	@@
 
 @POST
-  if (N("major gpa",3))
-	S("major grade") = N("$text",1);
-  else if (N("minor gpa",3))
-	S("minor grade") = N("$text",1);
+  if (N3."major gpa")
+	S."major grade" = N1.$text;
+  else if (N3."minor gpa")
+	S."minor grade" = N1.$text;
   else
-	S("grade") = N("$text",1);
-  S("school type") = N("school type",3);
-  ++X("gpa");			# Flag that line has GPA.
+	S.grade = N1.$text;
+  S."school type" = N3."school type";
+  ++X.gpa;			# Flag that line has GPA.
   single();
 
 @RULES
@@ -137,13 +137,13 @@ _Grade <-
 
 # GPA of 3.986 (4.0 in major)
 @POST
-  if (N("minor gpa",1))
-	S("minor grade") = N("$text",6);
+  if (N1."minor gpa")
+	S."minor grade" = N6.$text;
   else
-	S("grade") = N("$text",6);
-  S("major grade") = N("$text",9);
-  S("school type") = N("school type",1);
-  ++X("gpa");			# Flag that line has GPA.
+	S.grade = N6.$text;
+  S."major grade" = N9.$text;
+  S."school type" = N1."school type";
+  ++X.gpa;			# Flag that line has GPA.
   single();
 @RULES
 
@@ -171,15 +171,15 @@ _Grade <-
 
 # GPA: 3.68 / 4.0
 @POST
-  if (N("major gpa",1))
-	S("major grade") = N("$text",6);
-  else if (N("minor gpa",1))
-	S("minor grade") = N("$text",6);
+  if (N1."major gpa")
+	S."major grade" = N6.$text;
+  else if (N1."minor gpa")
+	S."minor grade" = N6.$text;
   else
-	S("grade") = N("$text",6);
-  S("max grade") = N("$text",10);
-  S("school type") = N("school type",1);
-  ++X("gpa");			# Flag that line has GPA.
+	S.grade = N6.$text;
+  S."max grade" = N10.$text;
+  S."school type" = N1."school type";
+  ++X.gpa;			# Flag that line has GPA.
   single();
 @RULES
 _Grade <-
@@ -198,15 +198,15 @@ _Grade <-
 
 # GPA: 3.68 (4.0 scale)
 @POST
-  if (N("major gpa",1))
-	S("major grade") = N("$text",6);
-  else if (N("minor gpa",1))
-	S("minor grade") = N("$text",6);
+  if (N1."major gpa")
+	S."major grade" = N6.$text;
+  else if (N1."minor gpa")
+	S."minor grade" = N6.$text;
   else
-	S("grade") = N("$text",6);
-  S("max grade") = N("$text",9);
-  S("school type") = N("school type",1);
-  ++X("gpa");			# Flag that line has GPA.
+	S.grade = N6.$text;
+  S."max grade" = N9.$text;
+  S."school type" = N1."school type";
+  ++X.gpa;			# Flag that line has GPA.
   single();
 @RULES
 _Grade <-
@@ -226,14 +226,14 @@ _Grade <-
 
 
 @POST
-  if (N("major gpa",1))
-	S("major grade") = N("$text",6);
-  else if (N("minor gpa",1))
-	S("minor grade") = N("$text",6);
+  if (N1."major gpa")
+	S."major grade" = N6.$text;
+  else if (N1."minor gpa")
+	S."minor grade" = N6.$text;
   else
-	S("grade") = N("$text",6);
-  S("school type") = N("school type",1);
-  ++X("gpa");			# Flag that line has GPA.
+	S.grade = N6.$text;
+  S."school type" = N1."school type";
+  ++X.gpa;			# Flag that line has GPA.
   single();
 # Ex:	GPA of 3.6
 # GPA: 3.6

@@ -13,17 +13,17 @@
 # count up the subtype confidences...
 
 @POST
-  ++X("headerroots");
-  if (N("$end"))
-    ++X("end headerroot");
+  ++X.headerroots;
+  if (N.$end)
+    ++X."end headerroot";
 @RULES
 _xNIL <- _headerWord [s] @@
 _xNIL <- _header [s] @@		# Just in case this is allowed.
 
 @POST
-  ++X("headermods");
-  if (N("$end"))
-    ++X("end headermod");
+  ++X.headermods;
+  if (N.$end)
+    ++X."end headermod";
 @RULES
 _xNIL <- _headerMod [s] @@
 

@@ -10,10 +10,10 @@
 
 # Mark the line following a lone "Resume of" phrase.
 @CHECK
-  if (!N("ResumeByItselfLine",1)) fail();
+  if (!N1.ResumeByItselfLine) fail();
 @POST
-  N("AfterResumeByItselfLine",3) = 1;
-  ++N("humanNameCandidate",3);
+  N3.AfterResumeByItselfLine = 1;
+  ++N3.humanNameCandidate;
 # noop()
 @RULES
 _xNIL <-

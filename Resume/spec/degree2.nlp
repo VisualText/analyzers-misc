@@ -6,8 +6,8 @@
 
 @NODES _LINE
 @POST   
-S("degree") = N("$text",1);
-S("major") = N("$text",5); 
+S.degree = N1.$text;
+S.major = N5.$text; 
 single();
 @RULES
 # bachelor(,) (of) computer engineering
@@ -20,8 +20,8 @@ _degreeInMajor <-
  @@
 # ex BS CS
 @POST   
-S("degree") = N("$text",1);
-S("major") = N("$text",3); 
+S.degree = N1.$text;
+S.major = N3.$text; 
 single();
 @RULES
 
@@ -33,8 +33,8 @@ _degreeInMajor <-
 
 #ex CS BS
 @POST   
-S("degree") = N("$text",3);
-S("major") = N("$text",1); 
+S.degree = N3.$text;
+S.major = N1.$text; 
 single();
 @RULES
 _degreeInMajor <- 	

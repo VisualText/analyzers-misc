@@ -9,7 +9,7 @@
 @NODES _ROOT _IGNORE
 
 @POST
-S("type") = "figure";
+S.type = "figure";
 single();
 
 @RULES

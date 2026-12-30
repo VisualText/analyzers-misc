@@ -11,10 +11,10 @@
 # Need some confidence that the caps is a good one.
 # (Could put a weak variant in edu zone, stronger one here.)
 @CHECK
-  if (!N("fields",3)) fail();	# Has field-of-endeavor words.
+  if (!N3.fields) fail();	# Has field-of-endeavor words.
 @POST
-  S("degree") = N("$text",1);
-  S("major")  = N("$text",3);
+  S.degree = N1.$text;
+  S.major  = N3.$text;
   single();	# Default reduction.
 @RULES
 _degreeInMajor <-

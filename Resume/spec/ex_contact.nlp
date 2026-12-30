@@ -97,8 +97,8 @@ _xNIL <- _phoneHomePhrase @@		# 09/04/99 AM.
 # phone number in contact zones, assume it is the home phone number.
 @CHECK
  if (
-    G("Assigned Phones") == 0
-    && G("Total Phones") == 1
+    G."Assigned Phones" == 0
+    && G."Total Phones" == 1
     )
     succeed();
  fail();
@@ -194,7 +194,7 @@ _xNIL <- _cityStateZip  @@  # 09/04/99 AM.
 # Only use cityState if no cityStateZip around.
 # (Should find the first, also.)
 @CHECK
-   if (G("cityStateZip")) fail();
+   if (G.cityStateZip) fail();
 @POST
 prxtree("output.txt", "City:         ", 1, "_city",  "\n");
 prxtree("output.txt", "State:        ", 1, "_state", "\n");

@@ -11,7 +11,7 @@
 @POST
 # Want to make elt 3 optional and say:
 # if (ispresent(elt 3))
-  N("school type") = "undergraduate";
+  N."school type" = "undergraduate";
   listadd(5,1,"true");
 @RULES
 _xNIL <-
@@ -33,7 +33,7 @@ _xNIL <-
 
 
 @POST
-  N("major gpa",3) = 1;		# GPA for academic major.
+  N3."major gpa" = 1;		# GPA for academic major.
   listadd(3,1,"true");
 @RULES
 _xNIL <-
@@ -44,7 +44,7 @@ _xNIL <-
 
 # GPA in major
 @POST
-  N("major gpa",1) = 1;		# GPA for academic major.
+  N1."major gpa" = 1;		# GPA for academic major.
   listadd(1,6,"true");
 @RULES
 _xNIL <-
@@ -59,7 +59,7 @@ _xNIL <-
 
 
 @POST
-  N("minor gpa",3) = 1;		# GPA for academic minor.
+  N3."minor gpa" = 1;		# GPA for academic minor.
   listadd(3,1,"true");
 @RULES
 _xNIL <-

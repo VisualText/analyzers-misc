@@ -10,8 +10,8 @@
 
 # No intervening whitespace.  "retokenization".
 @POST
-  S("len") = 2;
- S("puncts") = 1;	# 01/11/00 AM.
+  S.len = 2;
+ S.puncts = 1;	# 01/11/00 AM.
   single();
 @RULES
 _Caps [unsealed] <- _xCAP [s] _xWILD [s one match=( \- \/ )] _xCAP [s] @@
@@ -26,15 +26,15 @@ _surName [layer=(_humanNamepart _Caps)] <-
 
 # VARIOUS POSSESSIVES, etc.   John's, Peoples'.
 @POST
-  S("len") = 1;
+  S.len = 1;
   single();
 @RULES
 _Caps [unsealed] <- _xCAP [s] \' [s] _xALPHA [s opt] @@
 
 # E.g., Southern California.
 @POST
-  S("len") = 2;
-  S("state") = N("$text",3);
+  S.len = 2;
+  S.state = N3.$text;
   single();
 @RULES
 _Caps [unsealed] <-
@@ -42,8 +42,8 @@ _Caps [unsealed] <-
 
 # Preempt caps formation for some stuff.
 @POST
-  S("city") = N("$text",1);
-  S("state") = N("$text",4);
+  S.city = N1.$text;
+  S.state = N4.$text;
   single();
 @RULES
 _cityState <- _city [s] \, [s opt] _xWHITE [s star] _state [s] @@
@@ -54,12 +54,12 @@ _cityState <- _city [s] \, [s opt] _xWHITE [s star] _state [s] @@
 #<1,1> unknown();
 #<3,3> unknown();
 @CHECK  # 09/02/01 AM.
-  if (spellword(N("$text",1)) || spellword(N("$text",3)))
+  if (spellword(N1.$text) || spellword(N3.$text))
     fail();
 @POST
-  S("state") = N("$text",6);
+  S.state = N6.$text;
   group(1,3,"_city");
-  S("city") = N("$text",1);	# group changes numbering.
+  S.city = N1.$text;	# group changes numbering.
   single();
 @RULES
 _cityState <-
@@ -74,11 +74,11 @@ _cityState <-
 #@PRE
 #<1,1> unknown();
 @CHECK  # 09/02/01 AM.
-  if (spellword(N("$text",1)))
+  if (spellword(N1.$text))
      fail();
 @POST
-  S("state") = N("$text",4);
-  S("city") = N("$text",1);
+  S.state = N4.$text;
+  S.city = N1.$text;
   single();
 @RULES
 _cityState <-

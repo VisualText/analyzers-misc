@@ -9,8 +9,8 @@
 @PATH _ROOT
 
 @POST
-S("ref") = N("ref",1);
-"bib.txt" << "Ref: " << S("ref") << "\n";
+S.ref = N1.ref;
+"bib.txt" << "Ref: " << S.ref << "\n";
 single();
 
 @RULES

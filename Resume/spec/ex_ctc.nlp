@@ -10,7 +10,7 @@
 ###############################################
 
 @CODE
-G("indent") = 17;		# 11/22/00 AM.
+G.indent = 17;		# 11/22/00 AM.
 # fileout("output.txt");
 prlit("output.txt", "\n");
 prlit("output.txt", "CONTACT:\n\n");
@@ -20,45 +20,45 @@ prlit("output.txt", "CONTACT:\n\n");
 
 @POST
 
-if(N("contactName")){
+if(N.contactName){
 	"output.txt"
-		<< LJ("Contact Name:",G("indent"))
-		<< N("contactName",1)
+		<< LJ("Contact Name:",G.indent)
+		<< N1.contactName
 		<< "\n";					# 11/22/00 AM.
 }
 
-if(N("prefixName")){
+if(N.prefixName){
 	"output.txt"
-		<< LJ("Title:",G("indent"))
-		<< N("prefixName",1)
+		<< LJ("Title:",G.indent)
+		<< N1.prefixName
 		<< "\n";
 }
 
-if(N("firstName")){
+if(N.firstName){
 	"output.txt"
-		<< LJ("First Name:",G("indent"))
-		<< N("firstName",1)
+		<< LJ("First Name:",G.indent)
+		<< N1.firstName
 		<< "\n";
 }
 
-if(N("middleName")){
+if(N.middleName){
 	"output.txt"
-		<< LJ("Middle Name:",G("indent"))
-		<< N("middleName",1)
+		<< LJ("Middle Name:",G.indent)
+		<< N1.middleName
 		<< "\n";
 }
 
-if(N("lastName")){
+if(N.lastName){
 	"output.txt"
-		<< LJ("Last Name:",G("indent"))
-		<< N("lastName",1)
+		<< LJ("Last Name:",G.indent)
+		<< N1.lastName
 		<< "\n";
 }
 
-if(N("suffixName")){
+if(N.suffixName){
 	"output.txt"
-		<< LJ("Suffix Name:",G("indent"))
-		<< N("suffixName",1)
+		<< LJ("Suffix Name:",G.indent)
+		<< N1.suffixName
 		<< "\n";
 }
 
