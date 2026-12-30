@@ -12,11 +12,11 @@
 # Accepting short turds, even if known words, that haven't been reduced
 # to anything.
 @POST
-  if (!X("school",3))
-    X("school",3) = N("$text",1);
-  if (N("unknowns",5)
-      || (N("unreduced",5) && N("caplen",5) <= 2) )
-    X("city",3) = N("$text",5);
+  if (!X3.school)
+    X3.school = N1.$text;
+  if (N5.unknowns
+      || (N5.unreduced && N5.caplen <= 2) )
+    X3.city = N5.$text;
 @RULES
 _xNIL <-
 	_school [s]
@@ -29,26 +29,26 @@ _xNIL <-
 # This is for "late" schools.  Ones formed after higher confidence
 # stuff failed to find the school.
 @CHECK
-   if (X("school",3)) fail();		# School not filled in yet.
+   if (X3.school) fail();		# School not filled in yet.
 @POST
-  X("school",3) = N("$text");		# Fill instance with school name.
+  X3.school = N.$text;		# Fill instance with school name.
 # noop()
 @RULES
 _xNIL <- _school [s] @@
 
 # If no degree in major constructs found, etc., use standalones.
 @CHECK
-  if (X("degree",3)) fail();		# No degree yet.
+  if (X3.degree) fail();		# No degree yet.
 @POST
-  X("degree",3) = N("$text");
+  X3.degree = N.$text;
 @RULES
 _xNIL <- _degree [s] @@
 
 # Similarly for major.
 @CHECK
-  if (X("major",3)) fail();		# No major yet.
+  if (X3.major) fail();		# No major yet.
 @POST
-  X("major",3) = N("$text");
+  X3.major = N.$text;
 @RULES
 _xNIL <- _major [s] @@
 

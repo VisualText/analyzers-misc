@@ -12,7 +12,7 @@
 #<1,1> cap()
 #<3,3> cap()
 @CHECK
-   if (X("nblobs") >= 5) fail();
+   if (X.nblobs >= 5) fail();
    # Xlt("nblobs", 5)
 @RULES
 # 09/16/99 AM. Putting samples into Gram hierarchy.

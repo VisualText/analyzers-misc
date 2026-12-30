@@ -9,8 +9,8 @@
 @NODES _ROOT
 
 @CHECK
-"brackets.txt" << N("$text",2) << ": " << N("curly level",3) << " <=> " << N("curly level",5) << "\n";
-if (N("curly level",3) != N("curly level",5))
+"brackets.txt" << N2.$text << ": " << N3."curly level" << " <=> " << N5."curly level" << "\n";
+if (N3."curly level" != N5."curly level")
 	fail();
 @POST
 group(5,5,"_bold");
@@ -26,8 +26,8 @@ _bold <-
     @@
 
 @CHECK
-"brackets.txt" << N("$text",2) << ": " << N("curly level",3) << " <=> " << N("curly level",5) << "\n";
-if (N("curly level",3) != N("curly level",5))
+"brackets.txt" << N2.$text << ": " << N3."curly level" << " <=> " << N5."curly level" << "\n";
+if (N3."curly level" != N5."curly level")
 	fail();	
 @POST
 group(5,5,"_italics");

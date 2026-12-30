@@ -10,7 +10,7 @@
 
 @POST
    # Mark the line also.
-   X("ResumeByItselfLine") = 1;
+   X.ResumeByItselfLine = 1;
    single();
 @RULES
 # Phil's rules, originally.
@@ -25,7 +25,7 @@ _ResumeByItselfLine [base] <-
 
 @POST
    # Mark the line.
-   X("resumeOf") = 1;
+   X.resumeOf = 1;
    single();
 @RULES
 # Phil's rules, originally.

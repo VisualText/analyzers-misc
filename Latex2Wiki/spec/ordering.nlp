@@ -9,18 +9,18 @@
 @NODES _ROOT
 
 @POST
-if (N("type") == "figure")
+if (N.type == "figure")
 {
-   S("image") = N("image");
-   S("label") = N("label");
-   S("caption") = N("caption");
+   S.image = N.image;
+   S.label = N.label;
+   S.caption = N.caption;
 }
 else
 {
-   S("text") = N("text");
-   S("title") = N("title");
+   S.text = N.text;
+   S.title = N.title;
 }
-S("type") = N("type");
+S.type = N.type;
 single();
 
 @RULES

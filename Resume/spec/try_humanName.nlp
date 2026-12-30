@@ -10,14 +10,14 @@
 
 @CHECK
  if (
-   !X("name found",2) && !G("humannames")	# No hi conf names found yet.
-&& X("humanname conf") >= 50			# Caps is reasonable to try.
+   !X2."name found" && !G.humannames	# No hi conf names found yet.
+&& X."humanname conf" >= 50			# Caps is reasonable to try.
     )
     succeed();
  fail();
 @POST
   # If fit this pattern, raise confidence a bunch.
-  X("humanname conf") = X("humanname conf") %% 80;
+  X."humanname conf" = X."humanname conf" %% 80;
 #  noop()
 @RULES
 _xNIL <-
@@ -33,14 +33,14 @@ _xNIL <-
 	@@
 @CHECK
  if (
-   !X("name found",2) && !G("humannames")	# No hi conf names found yet.
-&& X("humanname conf") >= 50			# Caps is reasonable to try.
+   !X2."name found" && !G.humannames	# No hi conf names found yet.
+&& X."humanname conf" >= 50			# Caps is reasonable to try.
     )
     succeed();
  fail();
 @POST
   # If fit this pattern, raise confidence.
-  X("humanname conf") = X("humanname conf") %% 65;
+  X."humanname conf" = X."humanname conf" %% 65;
 #  noop()
 @RULES
 _xNIL <-
@@ -55,14 +55,14 @@ _xNIL <-
 
 @CHECK
  if (
-   !X("name found",2) && !G("humannames")	# No hi conf names found yet.
-&& X("humanname conf") >= 50			# Caps is reasonable to try.
+   !X2."name found" && !G.humannames	# No hi conf names found yet.
+&& X."humanname conf" >= 50			# Caps is reasonable to try.
     )
     succeed();
  fail();
 @POST
   # If fit this pattern, raise confidence.
-  X("humanname conf") = X("humanname conf") %% 65;
+  X."humanname conf" = X."humanname conf" %% 65;
 #  noop()
 @RULES
 _xNIL <-

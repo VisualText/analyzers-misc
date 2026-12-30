@@ -23,19 +23,19 @@ prlit( "edu.txt", "---------------------------------------------\n" );
 # Print out relevant vars for each line that has parts.
 @CHECK
 	#Ngt(1, "eduparts", 0)	# More than zero education parts.
-	if (N("eduparts",1) <= 0) fail();
+	if (N1.eduparts <= 0) fail();
 @POST
 	"edu.txt" << " "
-		<< rightjustifynum(N("instance",1),3) << " ";
-	"edu.txt" << rightjustifynum(N("eduparts",1),3) << " ";
-	"edu.txt" << rightjustifynum(N("first edupart",1),5) << "  ";
-	"edu.txt" << rightjustifynum(N("last edupart",1),4) << "  ";
-	"edu.txt" << rightjustifynum(N("Omajor",1), 3) << " ";
-	"edu.txt" << rightjustifynum(N("Ominor",1), 3) << " ";
-	"edu.txt" << rightjustifynum(N("Oschool",1),3) << " ";
-	"edu.txt" << rightjustifynum(N("Odegree",1),3) << " ";
-	"edu.txt" << rightjustifynum(N("Ograde",1), 3) << " ";
-	"edu.txt" << rightjustifynum(N("Odate",1),  3) << "\n";
+		<< rightjustifynum(N1.instance,3) << " ";
+	"edu.txt" << rightjustifynum(N1.eduparts,3) << " ";
+	"edu.txt" << rightjustifynum(N1."first edupart",5) << "  ";
+	"edu.txt" << rightjustifynum(N1."last edupart",4) << "  ";
+	"edu.txt" << rightjustifynum(N1.Omajor, 3) << " ";
+	"edu.txt" << rightjustifynum(N1.Ominor, 3) << " ";
+	"edu.txt" << rightjustifynum(N1.Oschool,3) << " ";
+	"edu.txt" << rightjustifynum(N1.Odegree,3) << " ";
+	"edu.txt" << rightjustifynum(N1.Ograde, 3) << " ";
+	"edu.txt" << rightjustifynum(N1.Odate,  3) << "\n";
 	#noop();
 @RULES
 
@@ -45,7 +45,7 @@ _xNIL <- _LINE @@
 # Make note of lines that have no eduparts.
 @CHECK
 	# Neq(1, "eduparts", 0)
-	if (!N("eduparts",1)) fail();
+	if (!N1.eduparts) fail();
 @POST
 	prlit( "edu.txt", "  -    -     -\n");
 @RULES

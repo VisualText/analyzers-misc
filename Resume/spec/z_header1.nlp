@@ -9,25 +9,25 @@
 @PATH _ROOT _LINE _header
 
 @POST
-  if (N("$end"))
-	++X("end experience hdr");
-  ++X("experience hdrs");
+  if (N.$end)
+	++X."end experience hdr";
+  ++X."experience hdrs";
 @RULES
 _xNIL <- _ExperienceHeaderWord [s] @@
 _xNIL <- _ExperienceHeaderPhrase [s] @@
 
 @POST
-  if (N("$end"))
-	++X("end education hdr");
-  ++X("education hdrs");
+  if (N.$end)
+	++X."end education hdr";
+  ++X."education hdrs";
 @RULES
 _xNIL <- _EducationHeaderWord [s] @@
 _xNIL <- _EducationHeaderPhrase [s] @@
 
 @POST
-  if (N("$end"))
-	++X("end skills hdr");
-  ++X("skills hdrs");
+  if (N.$end)
+	++X."end skills hdr";
+  ++X."skills hdrs";
 @RULES
 _xNIL <- _SkillsHeaderWord [s] @@
 _xNIL <- _SkillsHeaderPhrase [s] @@

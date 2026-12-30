@@ -9,7 +9,7 @@
 @PATH _ROOT _LINE
 
 @POST
-  N("grade",1) = N("$text",10);
+  N1.grade = N10.$text;
   listadd(1,10,"true");
 @RULES
 _xNIL <-
@@ -26,7 +26,7 @@ _xNIL <-
 	@@
 
 @POST
-  N("major grade",1) = N("$text",12);
+  N1."major grade" = N12.$text;
   listadd(1,12,"true");
 @RULES
 _xNIL <-

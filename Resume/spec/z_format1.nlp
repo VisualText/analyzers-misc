@@ -12,18 +12,18 @@
 
 @POST
 #  S("bullet") = X("bullet") = "*";		# Commented out.	# 08/17/00 AM.
-  if (X("nindent") == 3)
-	++X("Netscape * bullet");
+  if (X.nindent == 3)
+	++X."Netscape * bullet";
   # Track max and min bullet indent.
-  if (!G("* bullets"))	# No * bullets seen yet.
-	G("* bullet max") = G("* bullet min") = X("nindent");
-  if (X("nindent") > G("* bullet max"))
-	G("* bullet max") = X("nindent");
-  if (X("nindent") < G("* bullet min"))
-	G("* bullet min") = X("nindent");
+  if (!G."* bullets")	# No * bullets seen yet.
+	G."* bullet max" = G."* bullet min" = X.nindent;
+  if (X.nindent > G."* bullet max")
+	G."* bullet max" = X.nindent;
+  if (X.nindent < G."* bullet min")
+	G."* bullet min" = X.nindent;
   # Globally track number of bullets.
-  ++G("* bullets");
-  ++G("Netscape * bullets");
+  ++G."* bullets";
+  ++G."Netscape * bullets";
 # modified 01.28.2k - PS:
 #  single() 
   noop();
@@ -42,18 +42,18 @@ _xNIL <-
 <3,3> lowercase()
 @POST
 #  S("bullet") = X("bullet") = "o";	# Commented out.	# 08/17/00 AM.
-  if (X("nindent") == 8)
-	++X("Netscape o bullet");
+  if (X.nindent == 8)
+	++X."Netscape o bullet";
   # Track max and min bullet indent.
-  if (!G("o bullets"))	# No o bullets seen yet.
-	G("o bullet max") = G("o bullet min") = X("nindent");
-  if (X("nindent") > G("* bullet max"))
-	G("o bullet max") = X("nindent");
-  if (X("nindent") < G("o bullet min"))
-	G("o bullet min") = X("nindent");
+  if (!G."o bullets")	# No o bullets seen yet.
+	G."o bullet max" = G."o bullet min" = X.nindent;
+  if (X.nindent > G."* bullet max")
+	G."o bullet max" = X.nindent;
+  if (X.nindent < G."o bullet min")
+	G."o bullet min" = X.nindent;
   # Globally track number of bullets.
-  ++G("o bullets");
-  ++G("Netscape o bullets");
+  ++G."o bullets";
+  ++G."Netscape o bullets";
 
 # modified 01.28.2k - PS:
 #  single() 
@@ -70,18 +70,18 @@ _xNIL <-
 
 @POST
 #  S("bullet") = X("bullet") = "+";		# Commented out.	# 08/17/00 AM.
-  if (X("nindent") == 13)
-	++X("Netscape + bullet");
+  if (X.nindent == 13)
+	++X."Netscape + bullet";
   # Track max and min bullet indent.
-  if (!G("+ bullets"))	# No + bullets seen yet.
-	G("+ bullet max") = G("+ bullet min") = X("nindent");
-  if (X("nindent") > G("+ bullet max"))
-	G("+ bullet max") = X("nindent");
-  if (X("nindent") < G("+ bullet min"))
-	G("+ bullet min") = X("nindent");
+  if (!G."+ bullets")	# No + bullets seen yet.
+	G."+ bullet max" = G."+ bullet min" = X.nindent;
+  if (X.nindent > G."+ bullet max")
+	G."+ bullet max" = X.nindent;
+  if (X.nindent < G."+ bullet min")
+	G."+ bullet min" = X.nindent;
   # Globally track number of bullets.
-  ++G("+ bullets");
-  ++G("Netscape + bullets");
+  ++G."+ bullets";
+  ++G."Netscape + bullets";
   single();
 @RULES
 _bullet [base] <-
@@ -94,16 +94,16 @@ _bullet [base] <-
 # Dashes are ambiguous.  (They could start widow lines.)
 # So we'll wait and see before committing.
 @POST
-  X("bullet") = "-";
+  X.bullet = "-";
   # Track max and min bullet indent.
-  if (!G("- bullets"))	# No - bullets seen yet.
-	G("- bullet max") = G("- bullet min") = X("nindent");
-  if (X("nindent") > G("- bullet max"))
-	G("- bullet max") = X("nindent");
-  if (X("nindent") < G("- bullet min"))
-	G("- bullet min") = X("nindent");
+  if (!G."- bullets")	# No - bullets seen yet.
+	G."- bullet max" = G."- bullet min" = X.nindent;
+  if (X.nindent > G."- bullet max")
+	G."- bullet max" = X.nindent;
+  if (X.nindent < G."- bullet min")
+	G."- bullet min" = X.nindent;
   # Globally track number of bullets.
-  ++G("- bullets");
+  ++G."- bullets";
 #  noop()
 @RULES
 _xNIL <-
@@ -116,7 +116,7 @@ _xNIL <-
 # Throwing some other stuff here for now. # 01/04/00 AM.
 # Flag a line as an HTML converted turd.
 @POST
-  ++X("html turd");
+  ++X."html turd";
 # noop()
 @RULES
 _xNIL <- \[ [s] _xWILD \] [s] @@

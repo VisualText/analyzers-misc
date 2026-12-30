@@ -9,8 +9,8 @@
 @PATH _ROOT _bibItem
 
 @POST
-S("text") = N("$text",3);
-S("type") = "text";
+S.text = N3.$text;
+S.type = "text";
 single();
 
 @RULES

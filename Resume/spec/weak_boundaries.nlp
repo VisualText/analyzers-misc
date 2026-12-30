@@ -12,7 +12,7 @@
  if (
 	#Nlt(3, "nblobs", 6)
 	#Nlt(5, "nblobs", 6)
-	(N("nblobs",3) < 6) && (N("nblobs",5) < 6)
+	(N3.nblobs < 6) && (N5.nblobs < 6)
     )
     succeed();
  fail();
@@ -39,8 +39,8 @@ _xNIL <- _xSTART
 # Skip resume of constructs, and any lines with unknown words.
 @CHECK
  if (
-  N("html turd", 2) || N("resumeOf", 2)
-  || N("nunknowns", 2)
+  N2."html turd" || N2.resumeOf
+  || N2.nunknowns
     )
     succeed();
  fail();
@@ -54,7 +54,7 @@ _xNIL <-
 
 # Skip known resume headers.	# 01/04/00
 @CHECK
-  if (!N("ResumeByItselfLine", 2)) fail();
+  if (!N2.ResumeByItselfLine) fail();
 @POST
   noop();
 @RULES

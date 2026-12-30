@@ -9,8 +9,8 @@
 @NODES _equation
 
 @POST
-"split.txt" << N("$text",2) << "\n";
-X("split") = 1;
+"split.txt" << N2.$text << "\n";
+X.split = 1;
 single();
 
 @RULES

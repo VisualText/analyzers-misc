@@ -10,7 +10,7 @@
 # Get nth rule element's variable and add it to zone's variable.
 # (Both variables called "addressParts")
 @POST
-  X("addressParts") = N("addressParts");			# 12/25/99 AM.
+  X.addressParts = N.addressParts;			# 12/25/99 AM.
 #	xaddnvar(1, "addressParts", "addressParts")	# 12/25/99 AM.
 @RULES
 

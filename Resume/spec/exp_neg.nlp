@@ -21,8 +21,8 @@ _xNIL <- _xALPHA [s] @@
 @PRE
  <1,1> lowercase()
 @POST
-  N("hi conf",3) = 0;
-  N("hi class",3) = 0;
+  N3."hi conf" = 0;
+  N3."hi class" = 0;
   setbase(3,"true");
   noop();
 @RULES

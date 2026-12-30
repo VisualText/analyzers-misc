@@ -15,12 +15,12 @@
 @PRE
 <1,1> cap();
 @POST
-  if (N("hi class",3) == "humanname"
-	|| N("hi class",3) == "job title")
+  if (N3."hi class" == "humanname"
+	|| N3."hi class" == "job title")
 	{
 	# Todo: find runner up confidence here.
-	N("hi class",3) = "NULL";
-	N("hi conf",3) = 0;
+	N3."hi class" = "NULL";
+	N3."hi conf" = 0;
 	}
   listadd(3,1,"true");
 @RULES

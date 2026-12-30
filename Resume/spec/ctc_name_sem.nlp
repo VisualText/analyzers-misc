@@ -12,36 +12,36 @@
 @PATH _ROOT _contactZone _LINE _humanName
 
 @CHECK
-  if (!X("name found")) fail();
+  if (!X."name found") fail();
 @POST
-  X("prefixName",2) = N("$text");
+  X2.prefixName = N.$text;
 @RULES
 _xNIL <- _prefixName @@
 
 @CHECK
-  if (!X("name found")) fail();
+  if (!X."name found") fail();
 @POST
-  X("firstName",2) = N("$text");
+  X2.firstName = N.$text;
 @RULES
 _xNIL <- _firstName @@
 
 @CHECK
-  if (!X("name found")) fail();
+  if (!X."name found") fail();
 @POST
-  X("middleName",2) = N("$text");
+  X2.middleName = N.$text;
 @RULES
 _xNIL <- _middleName @@
 
 @CHECK
-  if (!X("name found")) fail();
+  if (!X."name found") fail();
 @POST
-  X("lastName",2) = N("$text");
+  X2.lastName = N.$text;
 @RULES
 _xNIL <- _lastName @@
 
 @CHECK
-  if (!X("name found")) fail();
+  if (!X."name found") fail();
 @POST
-  X("suffixName",2) = N("$text");
+  X2.suffixName = N.$text;
 @RULES
 _xNIL <- _suffixName @@

@@ -11,6 +11,6 @@
 @RULES
 
 @POST
-   X("job title") = N("$text");
+   X."job title" = N.$text;
 @RULES
 _xNIL <- _jobTitle [s] @@

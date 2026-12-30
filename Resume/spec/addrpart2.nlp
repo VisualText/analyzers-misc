@@ -14,8 +14,8 @@ _addressPart <- _cityStateZip @@
 _addressPart <- _addressLine @@
 
 @POST
-  S("city") = N("city");
-  S("state") = N("state");
+  S.city = N.city;
+  S.state = N.state;
   single();
 @RULES
 _addressPart <- _cityState @@

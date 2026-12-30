@@ -21,7 +21,7 @@ prlit("addr.txt","-----------------\n");
 @POST
 	prlit("addr.txt", "zone count=");
 	# fprintnvar("addr.txt", "addressParts", 1);
-	"addr.txt" << N("addressParts",1);
+	"addr.txt" << N1.addressParts;
 	prlit("addr.txt", "\n");
 @RULES
 

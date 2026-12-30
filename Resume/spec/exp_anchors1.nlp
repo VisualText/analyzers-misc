@@ -17,12 +17,12 @@ fileout("exp_anchors1.txt");	# 06/10/00 AM.
 
 @CHECK
 	#Ngt(1, "nanchors", 0)	# If it's an anchor line.
-	if (N("nanchors",1) <= 0) fail();
+	if (N1.nanchors <= 0) fail();
 @POST
 	"exp_anchors1.txt" << "-------------------" << "\n";
 	ndump("exp_anchors1.txt",1);
 	# Transfer data up to anchor!
-	S("lineno") = N("lineno", 1);
+	S.lineno = N1.lineno;
 	single();
 @RULES
 _ANCHOR <- _LINE [s] @@

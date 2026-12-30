@@ -9,7 +9,7 @@
 # Count the total number of cityStateZip matches.
 # For use in determining best address block.
 #var("cityStateZip", "0")
-G("cityStateZip") = 0;
+G.cityStateZip = 0;
 
 @@CODE
 
@@ -17,14 +17,14 @@ G("cityStateZip") = 0;
 @MULTI _LINE
 
 @POST
-	++X("addressParts");
+	++X.addressParts;
 @RULES
 
 _xNIL <- _addressPart @@
 
 # Record instances of city,state,zip pattern. # 09/25/99AM
 @POST
-	++G("cityStateZip");
+	++G.cityStateZip;
 @RULES
 _xNIL <- _cityStateZip @@
 

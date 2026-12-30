@@ -16,8 +16,8 @@
 # to start of head phrase, so much the better. etc. etc.
 @CHECK
   if (
-   !X("school",3)			# School not filled in yet,
-&& (N("school conf",5) > 80)	# and a good candidate is around.
+   !X3.school			# School not filled in yet,
+&& (N5."school conf" > 80)	# and a good candidate is around.
      )
      succeed();
  fail();
@@ -36,9 +36,9 @@ _school <-
 # If I can glom degree with a subsequent turd w separation, use it.
 # Should check that Caps isn't anything else useful...
 @CHECK
-  if (X("major",3)) fail();		# No major yet.
+  if (X3.major) fail();		# No major yet.
 @POST
-  X("major",3) = N("$text",5);
+  X3.major = N5.$text;
 @RULES
 _xNIL <-
 	_degree [s]
@@ -51,8 +51,8 @@ _xNIL <-
 # Standalone good school.  Use it!
 @CHECK
   if (
-   !X("school",3)			# School not filled in yet,
-&& (N("school conf") > 80)	# and a good candidate is around.
+   !X3.school			# School not filled in yet,
+&& (N."school conf" > 80)	# and a good candidate is around.
      )
      succeed();
  fail();

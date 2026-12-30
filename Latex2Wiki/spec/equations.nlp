@@ -16,7 +16,7 @@ _equation <-
     @@
 
 @POST
-S("equation") = N("$text",2);
+S.equation = N2.$text;
 single();
 
 @RULES

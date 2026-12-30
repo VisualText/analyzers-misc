@@ -10,7 +10,7 @@
 
 @CHECK
 # Require the instance to have a daterange.
-if (!N("date range",1)) fail();
+if (!N1."date range") fail();
 @POST
 prlit("output.xml","<Position>\n");
 #prlit("output.txt","Date: ");
@@ -27,17 +27,17 @@ prlit("output.xml","\n<JobTitle>");
 prtree("output.xml",1,"_jobTitle");
 prlit("output.xml","</JobTitle>\n");
 
-if (N("city"))
+if (N.city)
    {
-   if (N("state"))
-	N("loc") = N("city") + ", " + N("state");
-   else if (N("country"))
-	N("loc") = N("city") + ", " + N("country");
+   if (N.state)
+	N.loc = N.city + ", " + N.state;
+   else if (N.country)
+	N.loc = N.city + ", " + N.country;
    else
-	N("loc") = N("city");
+	N.loc = N.city;
    }
-else if (N("country"))
-   N("loc") = N("country");
+else if (N.country)
+   N.loc = N.country;
 
 prlit("output.xml", "\n<Location>");
 prtree("output.xml",1,"_cityState");

@@ -11,16 +11,16 @@
 # Looking for unassigned caps.
 @CHECK
  if (
-    N("len",1) <= 2
-&& !N("capofcap",1)
-&& !N("capandcap",1)
-&&  N("hi conf",1) < 70		# Hasn't been assigned to anything.
+    N1.len <= 2
+&& !N1.capofcap
+&& !N1.capandcap
+&&  N1."hi conf" < 70		# Hasn't been assigned to anything.
     )
     succeed();
  fail();
 @POST
-   S("city") = N("$text",1);
-   S("state") = N("$text",4);
+   S.city = N1.$text;
+   S.state = N4.$text;
    single();
 @RULES
 _cityState <-
@@ -33,10 +33,10 @@ _cityState <-
 # eg, "Flibble and Gribble".
 @CHECK
  if (
-   N("hi conf",1) < G("threshold")
-&& N("hi conf",5) < G("threshold")
-&& N("unknowns",1)
-&& N("unknowns",5)
+   N1."hi conf" < G.threshold
+&& N5."hi conf" < G.threshold
+&& N1.unknowns
+&& N5.unknowns
     )
     succeed();
  fail();

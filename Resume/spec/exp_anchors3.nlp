@@ -13,7 +13,7 @@
 @CODE
 # Initialize next break point line.
 #var("break", 0)
-G("break") = 0;
+G.break = 0;
 
 @@CODE
 
@@ -22,7 +22,7 @@ G("break") = 0;
 # If anchor is a breakpoint, starts a new instance.
 @CHECK
  if (
-	G("break") && G("break") == N("lineno", 1)
+	G.break && G.break == N1.lineno
     )
     succeed();
  fail();
@@ -30,16 +30,16 @@ G("break") = 0;
 @POST
 	# Compute the next breakpoint line.
 	# Store it in global variable.
-   if (N("next anchor", 1)	# If there is a next anchor.
-	 && N("lineno", 1))	# and a line number.
+   if (N1."next anchor"	# If there is a next anchor.
+	 && N1.lineno)	# and a line number.
 	{
 	# 01/01/00 AM. Now can use remainder operator.
-	N("tmp") = N("next anchor") - N("lineno") - 1;
-	if (N("tmp") % 2)		# If odd num of lines between anchors.
-	   N("tmp") = (N("tmp") / 2) + X("noprestuff") + 1;
+	N.tmp = N."next anchor" - N.lineno - 1;
+	if (N.tmp % 2)		# If odd num of lines between anchors.
+	   N.tmp = (N.tmp / 2) + X.noprestuff + 1;
 	else
-	   N("tmp") = N("tmp") / 2 + 1;
-	G("break") = N("lineno") + N("tmp");
+	   N.tmp = N.tmp / 2 + 1;
+	G.break = N.lineno + N.tmp;
 	}
    # else breakpoint won't be matched.
    single();
@@ -50,16 +50,16 @@ _expStart <- _ANCHOR [s] @@
 @POST
 	# Compute the next breakpoint line.
 	# Store it in global variable.
-   if (N("next anchor", 1)	# If there is a next anchor.
-	 && N("lineno", 1))	# and a line number.
+   if (N1."next anchor"	# If there is a next anchor.
+	 && N1.lineno)	# and a line number.
 	{
 	# 01/01/00 AM. Now can use remainder operator.
-	N("tmp") = N("next anchor") - N("lineno") - 1;
-	if (N("tmp") % 2)		# If odd num of lines between anchors.
-	   N("tmp") = (N("tmp") / 2) + X("noprestuff") + 1;
+	N.tmp = N."next anchor" - N.lineno - 1;
+	if (N.tmp % 2)		# If odd num of lines between anchors.
+	   N.tmp = (N.tmp / 2) + X.noprestuff + 1;
 	else
-	   N("tmp") = N("tmp") / 2 + 1;
-	G("break") = N("lineno") + N("tmp");
+	   N.tmp = N.tmp / 2 + 1;
+	G.break = N.lineno + N.tmp;
 	}
    # else breakpoint won't be matched.
 
@@ -70,7 +70,7 @@ _xNIL <- _ANCHOR [s] @@
 # A line that matches the breakpoint line number.
 @CHECK
  if (
-	G("break") && G("break") == N("lineno", 1)
+	G.break && G.break == N1.lineno
     )
     succeed();
  fail();

@@ -12,7 +12,7 @@
 # Mark the start of subzone in parse tree.
 @CHECK
 	#Ngt(1,"instance",0)
-	if (N("instance",1) <= 0) fail();
+	if (N1.instance <= 0) fail();
 @RULES
 
 _eduStart <- _LINE [s] @@

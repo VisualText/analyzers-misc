@@ -10,15 +10,15 @@
 
 @POST
 	# xaddlen("nwhite", 1)
-	X("nwhite") = X("nwhite") + N("$length",1);		# 06/04/00 AM.
+	X.nwhite = X.nwhite + N1.$length;		# 06/04/00 AM.
 @RULES
 _xNIL <- _xBLANK [s] @@
 
 @POST
 	#xaddlen("nalpha", 1)	# Count alpha chars on line.
 	#xinc("walpha")		# 09/15/99 AM. Count alpha 'words' on line.
-	X("nalpha") = X("nalpha") + N("$length",1);		# 06/04/00 AM.
-	++X("walpha");				# 06/04/00 AM.
+	X.nalpha = X.nalpha + N1.$length;		# 06/04/00 AM.
+	++X.walpha;				# 06/04/00 AM.
 @RULES
 
 _xNIL <- _xALPHA [s] @@
@@ -26,13 +26,13 @@ _xNIL <- _xALPHA [s] @@
 @POST
 	#xaddlen("nnum", 1)	# Count digit chars on line.
 	#xinc("wnum")		# 09/15/99 AM. Count num 'words' on line.
-	X("nnum") = X("nnum") + N("$length",1);		# 06/04/00 AM.
-	++X("wnum");				# 06/04/00 AM.
+	X.nnum = X.nnum + N1.$length;		# 06/04/00 AM.
+	++X.wnum;				# 06/04/00 AM.
 @RULES
 _xNIL <- _xNUM [s] @@
 
 @POST
 	#xaddlen("npunct", 1)
-	X("npunct") = X("npunct") + N("$length",1);	# 06/04/00 AM.
+	X.npunct = X.npunct + N1.$length;	# 06/04/00 AM.
 @RULES
 _xNIL <- _xPUNCT [s] @@

@@ -14,7 +14,7 @@ fileout("exp_anchors2.txt");	# 06/10/00 AM.
 
 @POST
 	# Tell each anchor about its next anchor.
-	N("next anchor",1) = N("lineno",3);
+	N1."next anchor" = N3.lineno;
 	ndump("exp_anchors2.txt",1);
 	# noop()
 @RULES

@@ -16,7 +16,7 @@
 
 
 @POST
-  S("len") = 2;
+  S.len = 2;
   single();
 
 @RULES

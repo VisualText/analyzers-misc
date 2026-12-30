@@ -74,7 +74,7 @@ prlit("output.xml", "</Address>\n");
 _xNIL <- _cityStateZip  @@ 
 
 @CHECK
-   if (G("cityStateZip")) fail();
+   if (G.cityStateZip) fail();
 @POST
 prlit("output.xml", "<Address>\n");
 prxtree("output.xml", "<City> ", 1, "_cityName",  " </City>\n");

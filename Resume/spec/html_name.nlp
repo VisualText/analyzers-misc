@@ -13,10 +13,10 @@
 	#Xle("wcap", 6)	# A short title-like thing.
 	#Xle("nblobs", 6)	# Consumes the whole line, more or less.
  if (
-	X("wcap") >= 2
-	&& X("wcap") <= 6
-	&& X("nblobs") <= 6
-	&& N("hi class",3) == "humanname"
+	X.wcap >= 2
+	&& X.wcap <= 6
+	&& X.nblobs <= 6
+	&& N3."hi class" == "humanname"
     )
     succeed();
  fail();
@@ -24,7 +24,7 @@
 	# Really want an Xrename action to rename the (innermost)
 	# context node, ie, the dominating _LINE.
 #	group(2,2, _humanNameCandidate)
-	++X("humanNameCandidate");	# Increment line's counter.
+	++X.humanNameCandidate;	# Increment line's counter.
 	noop();  # Explicitly shows that no reduction takes place.
 @RULES
 

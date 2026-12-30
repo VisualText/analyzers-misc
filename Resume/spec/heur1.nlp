@@ -12,43 +12,43 @@
 
 @CHECK
 debug();
-	if (N("nblobs",1) < N("nblobs",2) + 6)
+	if (N1.nblobs < N2.nblobs + 6)
 		fail();		# 06/06/00 AM.
 
 	# Require full line followed by a short line.
  if (
-	(N("nblobs",1) >= (N("nblobs",2) + 6))
+	(N1.nblobs >= (N2.nblobs + 6))
 	&&
-	(N("blobs",2) <= 3)
+	(N2.blobs <= 3)
 	&&
-	!N("wallcaps",2)
+	!N2.wallcaps
 	&&
 
 	# Require punctuation or number or a lowercase word,
 	# so we don't snag headers too much.
-	(N("npunct",2) || N("nnum",2) || (N("walpha",2) > N("wcap",2))
-	|| (N("nunknowns") == 1)	# Don't want to snag human name.
+	(N2.npunct || N2.nnum || (N2.walpha > N2.wcap)
+	|| (N.nunknowns == 1)	# Don't want to snag human name.
 #	|| (!N("nindent",2) && !N("wallcaps",2))
 	)
    )
    succeed();
 fail();
 @POST
-	S("merged") = 1;		# Flag that this is a merged line.
+	S.merged = 1;		# Flag that this is a merged line.
 
 	# Glom variable counts in new line concept.
-	S("nalpha") = N("nalpha",1) + N("nalpha",2);
-	S("nnum") = N("nnum",1) + N("nnum",2);
-	S("npunct") = N("npunct",1) + N("npunct",2);
-	S("nblobs") = N("nblobs",1) + N("nblobs",2);
-	S("walpha") = N("walpha",1) + N("walpha",2);
-	S("wcap") = N("wcap",1) + N("wcap",2);
-	S("wallcaps") = N("wallcaps",1) + N("wallcaps",2);
+	S.nalpha = N1.nalpha + N2.nalpha;
+	S.nnum = N1.nnum + N2.nnum;
+	S.npunct = N1.npunct + N2.npunct;
+	S.nblobs = N1.nblobs + N2.nblobs;
+	S.walpha = N1.walpha + N2.walpha;
+	S.wcap = N1.wcap + N2.wcap;
+	S.wallcaps = N1.wallcaps + N2.wallcaps;
 
 	# Subtract indent whitespace from second line.  This will be
 	# zapped in a subsequent pass (clean1).
-	S("nindent") = N("nindent",1);	# Use only first line's.
-	S("nwhite") = N("nwhite",1) + N("nwhite",2) - N("nindent",2);
+	S.nindent = N1.nindent;	# Use only first line's.
+	S.nwhite = N1.nwhite + N2.nwhite - N2.nindent;
 
 	# Zap the two line nodes and glom their contents under one line.
 	merger(1,2);

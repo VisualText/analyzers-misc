@@ -9,8 +9,8 @@
 @PATH _ROOT _LINE
 
 @POST
-  S("city") = N("$text",1);
-  S("state") = N("$text",4);
+  S.city = N1.$text;
+  S.state = N4.$text;
   single();
 @RULES
 _cityState <-
@@ -22,19 +22,19 @@ _cityState <-
 
 @CHECK
  if (
-    N("len",1) <= 2
-&& !N("capofcap",1)
-&& !N("capandcap",1)
+    N1.len <= 2
+&& !N1.capofcap
+&& !N1.capandcap
 &&
-   (N("city conf",1) >= 40 ||
-    N("humanname conf",1) >= 40)	# Convert.
+   (N1."city conf" >= 40 ||
+    N1."humanname conf" >= 40)	# Convert.
    )
 	succeed();
  else
 	fail();
 @POST
-  S("city") = N("$text",1);
-  S("state") = N("$text",4);
+  S.city = N1.$text;
+  S.state = N4.$text;
   single();
 @RULES
 _cityState <-

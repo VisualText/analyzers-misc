@@ -10,9 +10,9 @@
 @NODES _ROOT _contactZone _LINE _humanNameCandidate
 
 @CHECK
-	if (X("ResumeOf") <= 0) fail();
+	if (X.ResumeOf <= 0) fail();
 @POST
-	N("ResumeOf") = X("ResumeOf");	# 12/25/99 AM.
+	N.ResumeOf = X.ResumeOf;	# 12/25/99 AM.
 #	ninc(1, "ResumeOf")
 	noop();
 @RULES

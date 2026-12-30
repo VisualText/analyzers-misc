@@ -12,11 +12,11 @@
 @PATH _ROOT _LINE _Caps
 
 @POST
-  ++X("humannames");
-  if (N("$end"))
-    ++X("end humanname");
-  if (N("$start"))
-    ++X("start humanname");
+  ++X.humannames;
+  if (N.$end)
+    ++X."end humanname";
+  if (N.$start)
+    ++X."start humanname";
 @RULES
 _xNIL <- _humanNamepart [s] @@
 

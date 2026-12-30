@@ -9,8 +9,8 @@
 @PATH _ROOT _FOOTER _bibBlock _bibBody _bibItem
 
 @POST
-S("text") = N("$text",3);
-S("type") = "text";
+S.text = N3.$text;
+S.type = "text";
 singler(3,3);
 
 @RULES
@@ -22,8 +22,8 @@ _text <-
     @@
 	
 @POST
-S("text") = N("$text",2);
-S("type") = "text";
+S.text = N2.$text;
+S.type = "text";
 singler(2,2);
 
 @RULES

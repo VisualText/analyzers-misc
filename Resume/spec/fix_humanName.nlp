@@ -14,14 +14,14 @@
 @PRE
 <2,2> lengthr(2,20)	# Title must be length > 1.
 @CHECK
-   if (!X("unlabeled")) fail();
+   if (!X.unlabeled) fail();
 @POST
-   X("unlabeled") = 0;
-   X("prefixName") = N("$text", 2);
-   X("firstName") = N("$text", 5);
-   X("middleName") = N("$text", 8);
-   X("lastName") = N("$text", 11);
-   X("suffixName") = N("$text", 14);
+   X.unlabeled = 0;
+   X.prefixName = N2.$text;
+   X.firstName = N5.$text;
+   X.middleName = N8.$text;
+   X.lastName = N11.$text;
+   X.suffixName = N14.$text;
 #  noop()
 @RULES
 # Dr. John A. Blipper [, Jr.]
@@ -47,13 +47,13 @@ _xNIL <-
 @PRE
 <2,2> lengthr(2,20)	# Title must be length > 1.
 @CHECK
-   if (!X("unlabeled")) fail();
+   if (!X.unlabeled) fail();
 @POST
-   X("unlabeled") = 0;
-   X("prefixName") = N("$text", 2);
-   X("firstName") = N("$text", 5);
-   X("lastName") = N("$text", 8);
-   X("suffixName") = N("$text", 11);
+   X.unlabeled = 0;
+   X.prefixName = N2.$text;
+   X.firstName = N5.$text;
+   X.lastName = N8.$text;
+   X.suffixName = N11.$text;
 #  noop()
 @RULES
 # Dr. John Blipper [, Jr.]
@@ -75,13 +75,13 @@ _xNIL <-
 
 
 @CHECK
-   if (!X("unlabeled")) fail();
+   if (!X.unlabeled) fail();
 @POST
-   X("unlabeled") = 0;
-   X("firstName") = N("$text", 2);
-   X("middleName") = N("$text", 5);
-   X("lastName") = N("$text", 8);
-   X("suffixName") = N("$text", 11);
+   X.unlabeled = 0;
+   X.firstName = N2.$text;
+   X.middleName = N5.$text;
+   X.lastName = N8.$text;
+   X.suffixName = N11.$text;
 #  noop()
 @RULES
 _xNIL <-
@@ -101,12 +101,12 @@ _xNIL <-
 	@@
 
 @CHECK
-   if (!X("unlabeled")) fail();
+   if (!X.unlabeled) fail();
 @POST
-   X("unlabeled") = 0;
-   X("firstName") = N("$text", 2);
-   X("lastName") = N("$text", 5);
-   X("suffixName") = N("$text", 8);
+   X.unlabeled = 0;
+   X.firstName = N2.$text;
+   X.lastName = N5.$text;
+   X.suffixName = N8.$text;
 #  noop();
 @RULES
 _xNIL <-

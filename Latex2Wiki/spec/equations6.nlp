@@ -9,8 +9,8 @@
 @PATH _ROOT _equation _split
 
 @POST
-addEquationToLabel(X("name",2),N("$text"));
-X("split",2) = 1;
+addEquationToLabel(X2.name,N.$text);
+X2.split = 1;
 
 @RULES
 _xNIL <-

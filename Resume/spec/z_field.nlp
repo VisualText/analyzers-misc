@@ -9,11 +9,11 @@
 @PATH _ROOT _LINE _Caps
 
 @POST
-  ++X("fields");
-  if (N("$end"))
-    ++X("end field");
-  if (N("$start"))
-    ++X("start field");
+  ++X.fields;
+  if (N.$end)
+    ++X."end field";
+  if (N.$start)
+    ++X."start field";
 @RULES
 _xNIL <- _fieldName [s] @@
 

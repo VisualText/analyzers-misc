@@ -7,9 +7,9 @@
 @PRE
 <3,3>	cap();
 @POST
-	S("daySD") = N("$text", 1);;
-	S("monthSD") = N("$text", 3);;
-	S("yearSD") = N("$text", 7);;
+	S.daySD = N1.$text;;
+	S.monthSD = N3.$text;;
+	S.yearSD = N7.$text;;
 	single();
 @RULES
 
@@ -19,9 +19,9 @@ _SingleDate <- _xNUM [s layer=("_daySD")] _xWHITE [star s] _monthWord [trig s la
 @PRE
 <3,3>	cap();
 @POST
-	S("daySD") = N("$text", 1);;
-	S("monthSD") = N("$text", 3);;
-	S("yearSD") = N("$text", 6);;
+	S.daySD = N1.$text;;
+	S.monthSD = N3.$text;;
+	S.yearSD = N6.$text;;
 	single();
 @RULES
 
@@ -31,9 +31,9 @@ _SingleDate <- _xNUM [s layer=("_daySD")] _xWHITE [star s] _monthWord [trig s la
 @PRE
 <3,3>	cap();
 @POST
-	S("daySD") = N("$text", 1);;
-	S("monthSD") = N("$text", 3);;
-	S("yearSD") = N("$text", 5);;
+	S.daySD = N1.$text;;
+	S.monthSD = N3.$text;;
+	S.yearSD = N5.$text;;
 	single();
 @RULES
 
@@ -43,9 +43,9 @@ _SingleDate <- _xNUM [s layer=("_daySD")] _xWHITE [star s] _monthWord [trig s la
 @PRE
 <1,1>	cap();
 @POST
-	S("monthSD") = N("$text", 1);;
-	S("daySD") = N("$text", 4);;
-	S("yearSD") = N("$text", 7);;
+	S.monthSD = N1.$text;;
+	S.daySD = N4.$text;;
+	S.yearSD = N7.$text;;
 	single();
 @RULES
 
@@ -55,9 +55,9 @@ _SingleDate <- _monthWord [s layer=("_monthSD")] \. [s] _xWHITE [star s] _xNUM [
 @PRE
 <1,1>	cap();
 @POST
-	S("monthSD") = N("$text", 1);;
-	S("daySD") = N("$text", 3);;
-	S("yearSD") = N("$text", 6);;
+	S.monthSD = N1.$text;;
+	S.daySD = N3.$text;;
+	S.yearSD = N6.$text;;
 	single();
 @RULES
 
@@ -67,8 +67,8 @@ _SingleDate <- _monthWord [s layer=("_monthSD")] _xWHITE [star s] _xNUM [s layer
 @PRE
 <1,1>	cap();
 @POST
-	S("monthSD") = N("$text", 1);;
-	S("yearSD") = N("$text", 5);;
+	S.monthSD = N1.$text;;
+	S.yearSD = N5.$text;;
 	single();
 @RULES
 
@@ -78,8 +78,8 @@ _SingleDate <- _monthWord [s layer=("_monthSD")] \. [s] \, [s] _xWHITE [star s] 
 @PRE
 <1,1>	cap();
 @POST
-	S("monthSD") = N("$text", 1);;
-	S("yearSD") = N("$text", 4);;
+	S.monthSD = N1.$text;;
+	S.yearSD = N4.$text;;
 	single();
 @RULES
 
@@ -92,8 +92,8 @@ _SingleDate <- _monthWord [s layer=("_monthSD")] _xPUNCT [s] _xWHITE [star s] _y
 @PRE
 <1,1>	cap();
 @POST
-	S("monthSD") = N("$text", 1);;
-	S("yearSD") = N("$text", 3);;
+	S.monthSD = N1.$text;;
+	S.yearSD = N3.$text;;
 	single();
 @RULES
 
@@ -106,8 +106,8 @@ _SingleDate <- _monthWord [s layer=("_monthSD")] _xWHITE [star s] _year [s layer
 @PRE
 <1,1>	cap();
 @POST
-	S("seasonSD") = N("$text", 1);;
-	S("yearSD") = N("$text", 3);;
+	S.seasonSD = N1.$text;;
+	S.yearSD = N3.$text;;
 	single();
 @RULES
 
@@ -115,9 +115,9 @@ _SingleDate <- _monthWord [s layer=("_monthSD")] _xWHITE [star s] _year [s layer
 _SingleDate <- _Season [s layer=("_seasonSD")] _xWHITE [star s] _year [s layer=("_yearSD")] @@
 
 @POST
-	S("numA") = N("$text", 1);;
-	S("numB") = N("$text", 3);;
-	S("yearSD") = N("$text", 5);;
+	S.numA = N1.$text;;
+	S.numB = N3.$text;;
+	S.yearSD = N5.$text;;
 	single();
 @RULES
 
@@ -125,8 +125,8 @@ _SingleDate <- _Season [s layer=("_seasonSD")] _xWHITE [star s] _year [s layer=(
 _SingleDate <- _xNUM [s layer=("_numA")] _xPUNCT [trig s] _xNUM [s layer=("_numB")] _xPUNCT [s] _xNUM [s layer=("_yearSD")] @@
 
 @POST
-	S("monthSD") = N("$text", 1);;
-	S("yearSD") = N("$text", 3);;
+	S.monthSD = N1.$text;;
+	S.yearSD = N3.$text;;
 	single();
 @RULES
 
@@ -136,7 +136,7 @@ _SingleDate <- _monthNum [s layer=("_monthSD")] _xPUNCT [s] _year [s layer=("_ye
 @PRE
 <1,1>	length(4);
 @POST
-	S("yearSD") = N("$text", 1);;
+	S.yearSD = N1.$text;;
 	single();
 @RULES
 

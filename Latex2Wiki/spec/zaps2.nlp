@@ -9,7 +9,7 @@
 @NODES _FOOTER
 
 @POST
-"zap.txt" << N("$text") << " - 2\n";
+"zap.txt" << N.$text << " - 2\n";
 excise(1,1);
 
 @RULES

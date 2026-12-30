@@ -12,17 +12,17 @@
 # Job title root word (eg, "programmer") at the end of phrase
 # gets a bonus.
 @POST
-  ++X("jobtitleroots");	 	# Bump in _Caps context node.
-  if (N("$end"))			# If last node in caps phrase.
-    ++X("end jobtitleroot");	# Bonus. Last word in cap phrase.
+  ++X.jobtitleroots;	 	# Bump in _Caps context node.
+  if (N.$end)			# If last node in caps phrase.
+    ++X."end jobtitleroot";	# Bonus. Last word in cap phrase.
   # noop()	# Implicit.
 @RULES
 _xNIL <- _jobTitleRoot [s] @@
 
 @POST
-  ++X("companyroots");
-  if (N("$end"))
-    ++X("end companyroot");
+  ++X.companyroots;
+  if (N.$end)
+    ++X."end companyroot";
 @RULES
 _xNIL <- _companyRoot [s] @@
 
@@ -31,14 +31,14 @@ _xNIL <- _companyRoot [s] @@
 
 
 @POST
-  ++X("companymodroots");
-  if (N("$end"))
-    ++X("end companymodroot");
+  ++X.companymodroots;
+  if (N.$end)
+    ++X."end companymodroot";
 @RULES
 _xNIL <- _companyModroot [s] @@
 
 @POST
-  ++X("companymods");
+  ++X.companymods;
 @RULES
 _xNIL <- _companyMod [s] @@
 
